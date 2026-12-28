@@ -4,13 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#0a0d12" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="SISTEMA" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <title>SISTEMA // Evolução do Caçador</title>
-  <link id="dynamicManifest" rel="manifest" href="" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%230a0d12'/%3E%3Crect x='14' y='14' width='152' height='152' rx='26' fill='none' stroke='%2338bdf8' stroke-width='6'/%3E%3Ctext x='90' y='112' text-anchor='middle' font-family='monospace' font-weight='700' font-size='76' fill='%2338bdf8'%3ES%3C/text%3E%3C/svg%3E" />
+  <title>SISTEMA // Evolução em Casa</title>
   <style>
     :root {
       --bg: #0a0d12;
@@ -204,165 +202,64 @@
       color: var(--text-dim);
     }
 
-    /* Pixel Character Hero Card */
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 104px 1fr;
-      gap: 14px;
+    /* Pixel Character Stage */
+    .avatar-stage {
+      display: flex;
       align-items: center;
+      gap: 14px;
+      padding: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 12px;
     }
 
-    .pixel-stage {
-      width: 104px;
+    .pixel-box {
+      width: 96px;
       height: 112px;
-      background: radial-gradient(circle at 50% 80%, rgba(56, 189, 248, 0.14), rgba(10, 13, 18, 0.9) 70%);
+      background: radial-gradient(circle at 50% 62%, rgba(56, 189, 248, 0.09), rgba(10, 13, 18, 0.9) 70%);
       border: 1px solid var(--border-sys);
-      border-radius: 10px;
+      border-radius: 8px;
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
       position: relative;
       overflow: hidden;
     }
 
+    .pixel-box.rank-s {
+      background: radial-gradient(circle at 50% 62%, rgba(245, 158, 11, 0.14), rgba(10, 13, 18, 0.92) 72%);
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+
     #pixelCanvas {
-      width: 96px;
-      height: 96px;
+      width: 84px;
+      height: 100px;
       image-rendering: pixelated;
       image-rendering: crisp-edges;
     }
 
-    .hero-stats-mini {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 6px;
-      margin-top: 8px;
+    .avatar-info {
+      min-width: 0;
+      flex: 1;
     }
 
-    .mini-pill {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 5px 8px;
+    .avatar-stage-title {
       font-family: var(--mono);
-      font-size: 11px;
-      color: var(--text-dim);
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 3px;
     }
 
-    .mini-pill strong {
-      display: block;
+    .avatar-desc {
       font-size: 13px;
       color: var(--text);
+      margin-bottom: 6px;
     }
 
-    /* Routine Timeline */
-    .timeline-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 7px 0;
-      border-bottom: 1px solid var(--border);
-      font-size: 13px;
-    }
-
-    .timeline-item:last-child { border-bottom: none; padding-bottom: 0; }
-
-    .time-chip {
-      font-family: var(--mono);
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--accent);
-      background: var(--accent-soft);
-      border: 1px solid var(--border-sys);
-      border-radius: 6px;
-      padding: 2px 7px;
-      min-width: 54px;
-      text-align: center;
-      flex-shrink: 0;
-    }
-
-    /* Attributes */
-    .attr-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px 14px;
-    }
-
-    .attr-top {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      margin-bottom: 4px;
-    }
-
-    .attr-code {
-      font-family: var(--mono);
-      font-weight: 700;
-      color: var(--accent);
-      margin-right: 4px;
-    }
-
-    .attr-val { font-family: var(--mono); font-weight: 600; }
-
-    .bar-bg {
-      height: 5px;
-      background: var(--surface-2);
-      border-radius: 99px;
-      overflow: hidden;
-    }
-
-    .bar-fill {
-      height: 100%;
-      background: var(--accent);
-      border-radius: 99px;
-      transition: width 0.3s ease;
-    }
-
-    /* Quest List */
-    .quest-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--border);
-      gap: 8px;
-    }
-
-    .quest-item:last-child { border-bottom: none; padding-bottom: 0; }
-
-    .quest-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex: 1;
-      cursor: pointer;
-    }
-
-    .q-box {
-      width: 21px;
-      height: 21px;
-      border-radius: 5px;
-      border: 1px solid var(--border-sys);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 12px;
-      color: transparent;
-      flex-shrink: 0;
-    }
-
-    .quest-item.done .q-box {
-      background: var(--success-soft);
-      border-color: var(--success);
-      color: var(--success);
-    }
-
-    .quest-item.done .q-text {
-      color: var(--text-muted);
-      text-decoration: line-through;
-    }
-
-    .q-sub {
+    .avatar-next {
       font-size: 11px;
       color: var(--text-muted);
       font-family: var(--mono);
@@ -420,7 +317,7 @@
     .ex-card.completed { border-color: rgba(16, 185, 129, 0.35); }
 
     .ex-head {
-      padding: 12px 14px;
+      padding: 13px 14px;
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
@@ -435,7 +332,10 @@
       flex-wrap: wrap;
     }
 
-    .ex-name { font-size: 15px; font-weight: 600; }
+    .ex-name {
+      font-size: 15px;
+      font-weight: 600;
+    }
 
     .tag {
       font-family: var(--mono);
@@ -474,17 +374,24 @@
     }
 
     .ex-target {
-      font-size: 12px;
+      font-size: 13px;
       color: var(--text-dim);
       margin-top: 4px;
       font-family: var(--mono);
+    }
+
+    .ex-chevron {
+      color: var(--text-muted);
+      font-size: 12px;
+      padding-top: 2px;
+      flex-shrink: 0;
     }
 
     .ex-body {
       display: none;
       padding: 0 14px 14px;
       border-top: 1px solid var(--border);
-      background: rgba(23, 30, 43, 0.4);
+      background: rgba(23, 30, 43, 0.42);
     }
 
     .ex-card.open .ex-body { display: block; }
@@ -497,7 +404,7 @@
 
     .sets-header, .set-row {
       display: grid;
-      grid-template-columns: 40px 1fr 1fr 44px;
+      grid-template-columns: 42px 1fr 1fr 44px;
       gap: 8px;
       align-items: center;
     }
@@ -563,9 +470,9 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 8px;
       width: 100%;
-      padding: 11px 14px;
+      padding: 12px 16px;
       border-radius: 8px;
       border: 1px solid var(--border-sys);
       background: var(--accent-soft);
@@ -597,32 +504,136 @@
 
     .btn.sm {
       width: auto;
-      padding: 6px 10px;
+      padding: 7px 12px;
       font-size: 12px;
     }
 
-    /* Skill Tabs */
-    .skill-tabs {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      margin-bottom: 10px;
-      scrollbar-width: none;
+    /* Stats & Attributes */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
     }
-    .skill-tabs::-webkit-scrollbar { display: none; }
+
+    .stat-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    .stat-k {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .stat-v {
+      font-family: var(--mono);
+      font-size: 17px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .attr-row { margin-bottom: 10px; }
+    .attr-row:last-child { margin-bottom: 0; }
+
+    .attr-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    .attr-code {
+      font-family: var(--mono);
+      font-weight: 700;
+      color: var(--accent);
+      margin-right: 6px;
+    }
+
+    .attr-val {
+      font-family: var(--mono);
+      font-weight: 600;
+    }
+
+    .bar-bg {
+      height: 6px;
+      background: var(--surface-2);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 99px;
+      transition: width 0.3s ease;
+    }
+
+    /* Quest List */
+    .quest-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .quest-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .quest-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .q-box {
+      width: 20px;
+      height: 20px;
+      border-radius: 5px;
+      border: 1px solid var(--border-sys);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: transparent;
+      flex-shrink: 0;
+    }
+
+    .quest-item.done .q-box {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .quest-item.done .q-text {
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    /* Skill Tree & Goals */
+    .skill-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+      margin-bottom: 12px;
+    }
 
     .skill-tab {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 8px 12px;
-      font-size: 12px;
+      padding: 8px 2px;
+      font-size: 11px;
       font-weight: 600;
       color: var(--text-dim);
-      white-space: nowrap;
+      text-align: center;
       cursor: pointer;
-      flex-shrink: 0;
     }
 
     .skill-tab.active {
@@ -664,51 +675,39 @@
       margin-top: 2px;
     }
 
-    /* Goals / Marcos */
-    .goal-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 11px 12px;
+    .goal-card {
+      padding: 12px;
       border-radius: 8px;
       background: var(--surface-2);
       border: 1px solid var(--border);
       margin-bottom: 8px;
     }
 
-    .goal-item.done {
+    .goal-card.done {
       border-color: rgba(16, 185, 129, 0.4);
-      background: rgba(16, 185, 129, 0.07);
+      background: rgba(16, 185, 129, 0.06);
     }
 
-    /* Mode Switcher */
-    .mode-switch {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+    .goal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 4px;
     }
 
-    .mode-opt {
-      padding: 10px;
-      border-radius: 8px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text-dim);
-      font-size: 13px;
+    .goal-title {
+      font-size: 14px;
       font-weight: 600;
-      text-align: center;
-      cursor: pointer;
     }
 
-    .mode-opt.active {
-      background: var(--accent-soft);
-      border-color: var(--border-sys);
-      color: var(--accent);
+    .goal-desc {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-bottom: 8px;
     }
 
-    /* Floating Timer */
+    /* Rest Timer Floating Pill */
     .timer-pill {
       position: fixed;
       bottom: calc(74px + env(safe-area-inset-bottom));
@@ -724,7 +723,7 @@
       align-items: center;
       justify-content: space-between;
       z-index: 40;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
     }
 
     .timer-pill.show { display: flex; }
@@ -736,7 +735,9 @@
       color: var(--accent);
     }
 
-    /* Bottom Navigation (5 Tabs) */
+    .timer-actions { display: flex; gap: 6px; }
+
+    /* Bottom Navigation (5 tabs) */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -758,13 +759,13 @@
       border: none;
       color: var(--text-muted);
       font-family: var(--font);
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 600;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
+      gap: 4px;
       cursor: pointer;
     }
 
@@ -778,7 +779,7 @@
 
     .nav-btn.active { color: var(--accent); }
 
-    /* Modals & Forms */
+    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -805,13 +806,13 @@
       padding: 18px;
     }
 
-    .form-group { margin-bottom: 11px; }
+    .form-group { margin-bottom: 12px; }
 
     .form-label {
       display: block;
       font-size: 12px;
       color: var(--text-dim);
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
 
     .form-input, .form-select {
@@ -821,7 +822,7 @@
       border-radius: 8px;
       color: var(--text);
       font-size: 14px;
-      padding: 9px 11px;
+      padding: 10px 12px;
       outline: none;
     }
 
@@ -831,12 +832,6 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-    }
-
-    .inline-row {
-      display: flex;
-      gap: 8px;
-      align-items: center;
     }
 
     .rank-table {
@@ -858,7 +853,7 @@
     }
 
     .history-item {
-      padding: 9px 0;
+      padding: 10px 0;
       border-bottom: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
@@ -867,6 +862,8 @@
     }
 
     .history-item:last-child { border-bottom: none; }
+
+    .inline-row { display: flex; gap: 8px; align-items: center; }
   </style>
 </head>
 <body>
@@ -875,7 +872,7 @@
   <header class="topbar">
     <div class="topbar-row">
       <div class="hunter-id">
-        <div id="topRankBadge" class="rank-badge">F</div>
+        <div id="topRankBadge" class="rank-badge">E</div>
         <div class="hunter-meta">
           <div id="topName" class="hunter-name">Caçador</div>
           <div id="topTitle" class="hunter-title">O Desperto</div>
@@ -896,87 +893,18 @@
     <!-- PENALTY BANNER -->
     <div id="penaltyBanner" class="card danger" style="display:none;">
       <div class="section-label" style="color:var(--danger);">
-        <span>[ZONA DE PENALIDADE ATIVA]</span>
-        <span class="tag danger" id="penaltyCountTag">1 PENDENTE</span>
+        <span>[ALERTA // ZONA DE PENALIDADE]</span>
+        <span id="penaltyTypeTag" class="tag danger">ATIVA</span>
       </div>
-      <div id="penaltyList"></div>
+      <p id="penaltyMessage" class="subtext" style="margin-bottom:10px; color:var(--text);"></p>
+      <div class="inline-row" style="flex-wrap:wrap;">
+        <button class="btn danger-btn sm" onclick="completePenaltyQuest()">Cumprir Penalidade Física (Recuperar XP)</button>
+        <button class="btn ghost sm" onclick="acceptPenaltyLoss()">Aceitar Punição (-25 XP / -1 VIT)</button>
+      </div>
     </div>
 
-    <!-- TAB 1: HOJE (AVATAR, STATUS, ROTINA & QUESTS) -->
-    <section id="tab-hoje" class="tab-view active">
-
-      <!-- PIXEL HUNTER CARD -->
-      <div class="card sys">
-        <div class="section-label">
-          <span>[AVATAR DO CAÇADOR]</span>
-          <span id="statusStreak" class="tag prog">0 DIAS STREAK</span>
-        </div>
-        <div class="hero-grid">
-          <div class="pixel-stage">
-            <canvas id="pixelCanvas" width="32" height="32"></canvas>
-          </div>
-          <div>
-            <div style="font-size:15px; font-weight:700;" id="avatarStageName">Estágio 1 · Desperto</div>
-            <div class="subtext" style="font-size:12px; margin-top:2px;" id="avatarStageDesc">Base em construção. Evolui visualmente conforme seu Rank sobe.</div>
-            <div class="hero-stats-mini">
-              <div class="mini-pill">CORPO<strong id="miniBody">1,81m · 68kg</strong></div>
-              <div class="mini-pill">META SJW<strong style="color:var(--success);">74–77 kg</strong></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ATTRIBUTES -->
-      <div class="card">
-        <div class="section-label">
-          <span>[ATRIBUTOS]</span>
-          <span id="modeBadge" class="tag prog">MODO FÉRIAS</span>
-        </div>
-        <div class="attr-grid" id="attributesContainer"></div>
-      </div>
-
-      <!-- DAILY QUESTS -->
-      <div class="card sys">
-        <div class="section-label">
-          <span>[QUEST DIÁRIA // OBRIGATÓRIA]</span>
-          <span id="questProgressTag" class="tag">0/8</span>
-        </div>
-        <div id="dailyQuestList"></div>
-        <div style="margin-top:12px; display:flex; gap:8px;">
-          <button class="btn ghost sm" style="flex:1;" onclick="evaluateDayEnd()">Encerrar Dia (Checar Penalidade)</button>
-        </div>
-      </div>
-
-      <!-- ROUTINE TIMELINE -->
-      <div class="card">
-        <div class="section-label">
-          <span>[CRONOGRAMA DO DIA]</span>
-          <button class="btn ghost sm" style="padding:3px 8px; font-size:11px;" onclick="switchTab('sistema')">Alterar</button>
-        </div>
-        <div id="routineTimeline"></div>
-      </div>
-
-      <!-- NUTRITION & WEIGHT -->
-      <div class="card">
-        <div class="section-label">
-          <span>[NUTRIÇÃO & CALOR 40°C]</span>
-          <span class="tag">SUPERÁVIT LIMPO</span>
-        </div>
-        <div class="hero-stats-mini" style="margin-top:0; margin-bottom:10px;">
-          <div class="mini-pill">CALORIAS<strong id="calTarget">2.650 kcal</strong></div>
-          <div class="mini-pill">PROT / ÁGUA<strong id="protTarget">140g · 3,8L</strong></div>
-        </div>
-        <div class="inline-row">
-          <input id="weightLogInput" type="number" step="0.1" class="form-input" placeholder="Registrar peso (kg)" />
-          <button class="btn sm" onclick="logBodyWeight()">Salvar</button>
-        </div>
-        <div id="weightDeltaText" class="subtext" style="margin-top:7px; font-family:var(--mono); font-size:11.5px;"></div>
-      </div>
-
-    </section>
-
-    <!-- TAB 2: TREINO -->
-    <section id="tab-treino" class="tab-view">
+    <!-- TAB 1: TREINO -->
+    <section id="tab-treino" class="tab-view active">
       <div class="day-strip" id="dayStrip"></div>
 
       <div class="card sys">
@@ -985,22 +913,97 @@
           <span id="workoutStatusTag" class="tag">EM ABERTO</span>
         </div>
         <h2 id="workoutTitle">Push & Base de Planche</h2>
-        <p id="workoutSubtitle" class="subtext">Força de empurrar, ombro anterior e protração escapular.</p>
+        <p id="workoutSubtitle" class="subtext">Treino 100% em casa. Foco em força, estética e flexibilidade.</p>
       </div>
 
       <div id="exerciseList"></div>
 
-      <div style="margin-top: 12px;">
+      <div style="margin-top: 14px; display:flex; flex-direction:column; gap:8px;">
         <button class="btn primary" onclick="finishWorkout()">Concluir Treino & Aplicar Progressão</button>
       </div>
     </section>
 
-    <!-- TAB 3: SKILLS (CALISTENIA + FLEXIBILIDADE) -->
+    <!-- TAB 2: STATUS -->
+    <section id="tab-status" class="tab-view">
+      <div class="card sys">
+        <div class="section-label">
+          <span>[JANELA DE STATUS]</span>
+          <span id="statusStreak" class="tag prog">0 DIAS DE STREAK</span>
+        </div>
+
+        <!-- PIXEL CHARACTER EVOLUTION -->
+        <div class="avatar-stage">
+          <div id="pixelBox" class="pixel-box">
+            <canvas id="pixelCanvas" width="21" height="25"></canvas>
+          </div>
+          <div class="avatar-info">
+            <div id="avatarStageTitle" class="avatar-stage-title">ESTÁGIO 1 // INICIANTE</div>
+            <div id="avatarDesc" class="avatar-desc">Estrutura inicial (68kg). Construindo base de força, postura e tendões.</div>
+            <div id="avatarNext" class="avatar-next">Próxima evolução visual: Rank D</div>
+          </div>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-box">
+            <div class="stat-k">Rank Atual</div>
+            <div id="statRank" class="stat-v" style="color:var(--accent);">E</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-k">Treinos Feitos</div>
+            <div id="statWorkouts" class="stat-v">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-k">Altura / Peso</div>
+            <div id="statBody" class="stat-v">1,81m · 68kg</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-k">Meta Shape SJW</div>
+            <div class="stat-v" style="color:var(--success);">74–77 kg</div>
+          </div>
+        </div>
+        <div id="attributesContainer"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-label">
+          <span>[QUEST DIÁRIA // ROTINA 06:00]</span>
+          <span id="questProgressTag" class="tag">0/5</span>
+        </div>
+        <p class="subtext" style="margin-bottom:8px; font-size:12px;">
+          Não concluir a Quest Diária até a virada do dia ativa a Zona de Penalidade amanhã.
+        </p>
+        <div id="dailyQuestList"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-label">
+          <span>[NUTRIÇÃO & CALOR 40°C]</span>
+          <span class="tag">SUPERÁVIT LIMPO</span>
+        </div>
+        <div class="stat-grid" style="margin-bottom:10px;">
+          <div class="stat-box">
+            <div class="stat-k">Calorias Alvo</div>
+            <div id="calTarget" class="stat-v">2.650 kcal</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-k">Proteína / Água</div>
+            <div id="protTarget" class="stat-v">140g · 3,8L</div>
+          </div>
+        </div>
+        <div class="inline-row">
+          <input id="weightLogInput" type="number" step="0.1" class="form-input" placeholder="Peso atual (kg)" />
+          <button class="btn sm" onclick="logBodyWeight()">Registrar</button>
+        </div>
+        <div id="weightDeltaText" class="subtext" style="margin-top:8px; font-family:var(--mono); font-size:12px;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SKILLS -->
     <section id="tab-skills" class="tab-view">
       <div class="card sys">
-        <div class="section-label">[ÁRVORE DE HABILIDADES & FLEXIBILIDADE]</div>
+        <div class="section-label">[ÁRVORE DE SKILLS & FLEXIBILIDADE]</div>
         <p class="subtext">
-          Domine cada estágio com forma limpa para ganhar XP, evoluir seus atributos e atualizar automaticamente sua progressão nos treinos.
+          Domine movimentos calistênicos e conquiste flexibilidade real. Ao dominar um estágio de Planche ou Flexibilidade, seu treino em casa evolui automaticamente.
         </p>
       </div>
 
@@ -1008,78 +1011,30 @@
       <div id="skillTreeList"></div>
     </section>
 
-    <!-- TAB 4: METAS (GOALS / MARCOS) -->
-    <section id="tab-metas" class="tab-view">
+    <!-- TAB 4: GOALS (MARCOS) -->
+    <section id="tab-goals" class="tab-view">
       <div class="card sys">
         <div class="section-label">
-          <span>[MARCOS & CONQUISTAS]</span>
-          <span id="goalsProgressTag" class="tag prog">0 / 0</span>
+          <span>[GOALS // MARCOS DO CAÇADOR]</span>
+          <span id="goalsCountTag" class="tag prog">0 / 12</span>
         </div>
-        <p class="subtext" style="margin-bottom:12px;">
-          Seus grandes marcos de físico, calistenia, flexibilidade e aprovação na Top School nos EUA.
+        <p class="subtext">
+          Metas de longo prazo para acompanhar sua transformação real: força, flexibilidade, peso corporal e domínio de skills.
         </p>
-        <div class="inline-row">
-          <input id="newGoalInput" type="text" class="form-input" placeholder="Adicionar nova meta pessoal..." />
-          <button class="btn sm" onclick="addCustomGoal()">+ Criar</button>
-        </div>
       </div>
-
       <div id="goalsList"></div>
     </section>
 
     <!-- TAB 5: SISTEMA -->
     <section id="tab-sistema" class="tab-view">
       <div class="card sys">
-        <div class="section-label">[MODO DE ROTINA // FÉRIAS ↔ AULAS]</div>
-        <p class="subtext" style="margin-bottom:10px;">
-          Alterne instantaneamente quando suas aulas voltarem. O cronograma e as metas diárias se ajustam para proteger seu tempo de estudo.
-        </p>
-        <div class="mode-switch">
-          <div id="modeBtnFerias" class="mode-opt" onclick="setRoutineMode('ferias')">Modo Férias<br><span style="font-size:11px; font-weight:400;">5h · Missa · 8h30 CAT</span></div>
-          <div id="modeBtnAulas" class="mode-opt" onclick="setRoutineMode('aulas')">Modo Aulas (EUA)<br><span style="font-size:11px; font-weight:400;">Foco Top School + Treino</span></div>
-        </div>
-
-        <div class="section-label muted" style="margin-top:12px;">PERSONALIZAR METAS DIÁRIAS</div>
-        <div class="form-row-2">
-          <div class="form-group">
-            <label class="form-label">Acordar (horário)</label>
-            <input id="cfgWake" type="text" class="form-input" />
-          </div>
-          <div class="form-group">
-            <label class="form-label">Estudo EUA (horas/dia)</label>
-            <input id="cfgStudy" type="number" step="0.5" class="form-input" />
-          </div>
-        </div>
-        <div class="form-row-2">
-          <div class="form-group">
-            <label class="form-label">Leitura (páginas/dia)</label>
-            <input id="cfgPages" type="number" class="form-input" />
-          </div>
-          <div class="form-group">
-            <label class="form-label">Meditação (min/dia)</label>
-            <input id="cfgMed" type="number" class="form-input" />
-          </div>
-        </div>
-        <div class="form-row-2">
-          <div class="form-group">
-            <label class="form-label">Redes Sociais (máx. min)</label>
-            <input id="cfgSocial" type="number" class="form-input" />
-          </div>
-          <div class="form-group">
-            <label class="form-label">Água (litros/dia)</label>
-            <input id="cfgWater" type="number" step="0.1" class="form-input" />
-          </div>
-        </div>
-        <button class="btn primary" onclick="saveHabitConfig()">Salvar Metas & Atualizar Quests</button>
-      </div>
-
-      <div class="card">
-        <div class="section-label">[DADOS & INSTALAÇÃO COMO APP]</div>
-        <p class="subtext" style="margin-bottom:10px;">
-          Para usar como aplicativo na tela inicial do celular: abra no navegador e toque em <strong>Adicionar à tela inicial</strong> (ou hospede gratuitamente no GitHub Pages / Netlify para instalar como PWA).
+        <div class="section-label">[CONFIGURAÇÕES & INSTALAR COMO APP]</div>
+        <p class="subtext" style="margin-bottom:12px;">
+          Para usar em tela cheia como um app no celular: abra no <strong>Chrome (Android)</strong> → menu ⋮ → <em>"Adicionar à tela inicial"</em>, ou no <strong>Safari (iPhone)</strong> → Compartilhar → <em>"Adicionar à Tela de Início"</em>.
         </p>
         <div style="display:flex; flex-direction:column; gap:8px;">
-          <button class="btn" onclick="openDiagnosisModal(true)">Refazer Diagnóstico Físico</button>
+          <button class="btn" onclick="openDiagnosisModal(true)">Refazer Diagnóstico Inicial</button>
+          <button class="btn ghost" onclick="triggerManualPenaltyTest()">Registrar Falha Hoje (Ativar Penalidade)</button>
           <button class="btn ghost" onclick="exportData()">Exportar Backup (JSON)</button>
           <button class="btn ghost" onclick="document.getElementById('importFile').click()">Importar Backup (JSON)</button>
           <input id="importFile" type="file" accept=".json" style="display:none;" onchange="importData(event)" />
@@ -1100,35 +1055,35 @@
 
   </main>
 
-  <!-- FLOATING TIMER (REST / MEDITATION) -->
+  <!-- REST TIMER PILL -->
   <div id="timerPill" class="timer-pill">
     <div>
-      <div id="timerLabel" style="font-size:11px; color:var(--text-dim); font-family:var(--mono);">DESCANSO</div>
+      <div style="font-size:11px; color:var(--text-dim); font-family:var(--mono);">DESCANSO</div>
       <div id="timerDisplay" class="timer-time">01:30</div>
     </div>
-    <div class="inline-row">
-      <button class="btn ghost sm" onclick="addTimerSeconds(30)">+30s</button>
-      <button class="btn sm" onclick="stopTimer()">Parar</button>
+    <div class="timer-actions">
+      <button class="btn ghost sm" onclick="addTimerSeconds(15)">+15s</button>
+      <button class="btn sm" onclick="stopTimer()">Pular</button>
     </div>
   </div>
 
   <!-- BOTTOM NAVIGATION -->
   <nav class="bottom-nav">
-    <button class="nav-btn active" data-tab="hoje" onclick="switchTab('hoje')">
-      <svg viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5.25-3.5 9.74-8 11-4.5-1.26-8-5.75-8-11V6l8-4z"/></svg>
-      <span>Hoje</span>
-    </button>
-    <button class="nav-btn" data-tab="treino" onclick="switchTab('treino')">
+    <button class="nav-btn active" data-tab="treino" onclick="switchTab('treino')">
       <svg viewBox="0 0 24 24"><path d="M6.5 6.5h11M6.5 17.5h11M4 10v4M20 10v4M8 4v16M16 4v16"/></svg>
       <span>Treino</span>
+    </button>
+    <button class="nav-btn" data-tab="status" onclick="switchTab('status')">
+      <svg viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5.25-3.5 9.74-8 11-4.5-1.26-8-5.75-8-11V6l8-4z"/></svg>
+      <span>Status</span>
     </button>
     <button class="nav-btn" data-tab="skills" onclick="switchTab('skills')">
       <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
       <span>Skills</span>
     </button>
-    <button class="nav-btn" data-tab="metas" onclick="switchTab('metas')">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>
-      <span>Metas</span>
+    <button class="nav-btn" data-tab="goals" onclick="switchTab('goals')">
+      <svg viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 010-5H6M18 9h1.5a2.5 2.5 0 000-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0012 0V2z"/></svg>
+      <span>Goals</span>
     </button>
     <button class="nav-btn" data-tab="sistema" onclick="switchTab('sistema')">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
@@ -1139,10 +1094,10 @@
   <!-- DIAGNOSIS MODAL -->
   <div id="diagnosisModal" class="modal-backdrop">
     <div class="modal">
-      <div class="section-label">[AVALIAÇÃO DE DESPERTAR // DIAGNÓSTICO]</div>
+      <div class="section-label">[AVALIAÇÃO DE DESPERTAR // TREINO EM CASA]</div>
       <h2 style="margin-bottom:6px;">Calibre o Sistema</h2>
       <p class="subtext" style="margin-bottom:14px;">
-        Informe seu nível atual com boa execução. O Sistema definirá seu Rank, avatar inicial, cargas de treino e metas de progressão.
+        Informe o que você faz hoje com execução limpa. O Sistema montará seu plano 100% em casa (Calistenia + Shape SJW + Flexibilidade) com progressão obrigatória.
       </p>
 
       <div class="form-group">
@@ -1162,14 +1117,14 @@
       </div>
 
       <div class="form-group">
-        <label class="form-label">Equipamento Disponível</label>
+        <label class="form-label">Estrutura em Casa</label>
         <select id="dMode" class="form-select">
-          <option value="hybrid">Híbrido (Academia CAT + Calistenia) — Recomendado</option>
-          <option value="calisthenics">Apenas Calistenia (Peso Corporal)</option>
+          <option value="home_bar">Em Casa COM Barra Fixa (porta/parede) + Cadeiras</option>
+          <option value="home_minimal">Em Casa SEM Barra (chão, cadeiras, mesa firme, toalha, mochila)</option>
         </select>
       </div>
 
-      <div class="section-label muted" style="margin-top:12px;">TESTE DE FORÇA & CALISTENIA</div>
+      <div class="section-label muted" style="margin-top:14px;">TESTE DE FORÇA & FLEXIBILIDADE</div>
 
       <div class="form-row-2">
         <div class="form-group">
@@ -1177,42 +1132,40 @@
           <input id="dPushups" type="number" class="form-input" value="20" min="0" />
         </div>
         <div class="form-group">
-          <label class="form-label">Barra Fixa (máx. reps)</label>
+          <label class="form-label">Barra Fixa ou Remada Mesa (reps)</label>
           <input id="dPullups" type="number" class="form-input" value="6" min="0" />
         </div>
       </div>
 
       <div class="form-row-2">
         <div class="form-group">
-          <label class="form-label">Paralelas / Dips (máx. reps)</label>
+          <label class="form-label">Dips entre Cadeiras (máx. reps)</label>
           <input id="dDips" type="number" class="form-input" value="8" min="0" />
         </div>
         <div class="form-group">
-          <label class="form-label">Planche Lean (seg)</label>
+          <label class="form-label">Planche Lean (segundos)</label>
           <input id="dPlancheLean" type="number" class="form-input" value="15" min="0" />
         </div>
       </div>
 
       <div class="form-row-2">
         <div class="form-group">
-          <label class="form-label">Hollow Body (seg)</label>
+          <label class="form-label">Hollow Body Hold (seg)</label>
           <input id="dHollow" type="number" class="form-input" value="30" min="0" />
         </div>
         <div class="form-group">
-          <label class="form-label">Agachamento 10r (kg total)</label>
-          <input id="dSquatKg" type="number" class="form-input" value="40" min="0" />
+          <label class="form-label">Agachamento Búlgaro (reps/perna)</label>
+          <input id="dSquatReps" type="number" class="form-input" value="12" min="0" />
         </div>
       </div>
 
-      <div class="form-row-2">
-        <div class="form-group">
-          <label class="form-label">Supino 10r (kg total)</label>
-          <input id="dPressKg" type="number" class="form-input" value="30" min="0" />
-        </div>
-        <div class="form-group">
-          <label class="form-label">Elevação Lateral 12r (kg/lado)</label>
-          <input id="dLatKg" type="number" class="form-input" value="6" min="0" />
-        </div>
+      <div class="form-group">
+        <label class="form-label">Flexibilidade Atual (Alcançar os pés em pé)</label>
+        <select id="dFlex" class="form-select">
+          <option value="0">Encurtado (não alcanço os pés com perna reta)</option>
+          <option value="1">Intermediário (pontas dos dedos tocam os pés)</option>
+          <option value="2">Bom (palmas das mãos tocam o chão)</option>
+        </select>
       </div>
 
       <div style="display:flex; gap:8px; margin-top:14px;">
@@ -1233,62 +1186,24 @@
   </div>
 
   <script>
-    // Dynamic PWA Manifest injection
-    (function setupManifest() {
-      try {
-        const manifest = {
-          name: "SISTEMA // Evolução do Caçador",
-          short_name: "SISTEMA",
-          start_url: ".",
-          display: "standalone",
-          background_color: "#0a0d12",
-          theme_color: "#0a0d12",
-          icons: [{
-            src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%230a0d12'/%3E%3Crect x='14' y='14' width='164' height='164' rx='26' fill='none' stroke='%2338bdf8' stroke-width='6'/%3E%3Ctext x='96' y='122' text-anchor='middle' font-family='monospace' font-weight='700' font-size='84' fill='%2338bdf8'%3ES%3C/text%3E%3C/svg%3E",
-            sizes: "192x192",
-            type: "image/svg+xml"
-          }]
-        };
-        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-        document.getElementById('dynamicManifest').setAttribute('href', URL.createObjectURL(blob));
-      } catch (e) {}
-    })();
-
-    const STORAGE_KEY = 'solo_evolution_app_v2';
+    const STORAGE_KEY = 'solo_evolution_home_v2';
 
     const RANKS = [
-      { rank: 'F',   minLvl: 1,  title: 'O Mais Fraco da Humanidade', stage: 1 },
-      { rank: 'E',   minLvl: 5,  title: 'Caçador Desperto',           stage: 1 },
-      { rank: 'D',   minLvl: 10, title: 'Sobrevivente da Masmorra',   stage: 2 },
-      { rank: 'C',   minLvl: 17, title: 'Caçador de Elite',           stage: 2 },
-      { rank: 'B',   minLvl: 25, title: 'Mestre da Calistenia',       stage: 3 },
-      { rank: 'A',   minLvl: 35, title: 'Classe Nacional (Base)',     stage: 3 },
-      { rank: 'S',   minLvl: 47, title: 'Caçador Rank-S',             stage: 4 },
-      { rank: 'SS',  minLvl: 61, title: 'Soberano das Sombras',       stage: 4 },
-      { rank: 'SSS', minLvl: 80, title: 'Monarca das Sombras',        stage: 5 }
+      { rank: 'F',   minLvl: 1,  title: 'O Mais Fraco da Humanidade', stage: 0, desc: 'Estrutura inicial. Construindo disciplina das 06h, postura e base de força.' },
+      { rank: 'E',   minLvl: 5,  title: 'Caçador Desperto',           stage: 0, desc: 'Corpo acordando. Primeiras adaptações de tendão, core e mobilidade.' },
+      { rank: 'D',   minLvl: 10, title: 'Sobrevivente da Masmorra',   stage: 1, desc: 'Físico mais firme e atlético. Ombros começando a ganhar linha e definição.' },
+      { rank: 'C',   minLvl: 17, title: 'Caçador de Elite',           stage: 1, desc: 'Força relativa sólida. Cintura seca, dorsais aparecendo e boa flexibilidade.' },
+      { rank: 'B',   minLvl: 25, title: 'Mestre da Calistenia',       stage: 2, desc: 'Shape V-Taper nítido (estilo Sung Jin-Woo). Controle avançado do próprio peso.' },
+      { rank: 'A',   minLvl: 35, title: 'Classe Nacional (Base)',     stage: 2, desc: 'Físico afiado, forte e ágil. Tendões condicionados para skills pesadas.' },
+      { rank: 'S',   minLvl: 47, title: 'Caçador Rank-S',             stage: 3, desc: 'Elite absoluta. Presença física imponente, Planche e flexibilidade de alto nível.' },
+      { rank: 'SS',  minLvl: 61, title: 'Soberano das Sombras',       stage: 3, desc: 'Domínio total de força, estética e mobilidade sem depender de máquinas.' },
+      { rank: 'SSS', minLvl: 80, title: 'Monarca das Sombras',        stage: 4, desc: 'Ápice do Sistema. Corpo, mente e técnica no nível máximo.' }
     ];
-
-    const AVATAR_STAGES = {
-      1: { name: 'Estágio 1 · Desperto', desc: 'Físico base (68kg). Construindo disciplina e tendões.' },
-      2: { name: 'Estágio 2 · Combatente', desc: 'Postura firme, ombros começando a alargar, mente afiada.' },
-      3: { name: 'Estágio 3 · Caçador de Elite', desc: 'V-Taper visível, domínio sólido de calistenia e foco total.' },
-      4: { name: 'Estágio 4 · Rank-S (SJW)', desc: 'Shape atlético seco (74–77kg), força relativa de elite.' },
-      5: { name: 'Estágio 5 · Monarca das Sombras', desc: 'Ápice físico, mental e espiritual. Controle absoluto.' }
-    };
-
-    const ATTR_META = {
-      FOR: 'Força',
-      AGI: 'Skill & Flex',
-      VIT: 'Vitalidade',
-      INT: 'Inteligência',
-      ESP: 'Espírito',
-      DIS: 'Disciplina'
-    };
 
     const SKILL_TREES = {
       planche: {
         name: 'Planche',
-        attr: 'AGI',
+        attr: 'TEN',
         tiers: [
           { name: 'Planche Lean', req: '30s limpos (escápulas protraídas)', xp: 80 },
           { name: 'Frog Stand (Crow)', req: '30s sem perder equilíbrio', xp: 100 },
@@ -1298,35 +1213,23 @@
           { name: 'Full Planche', req: '5s+ corpo totalmente estendido', xp: 600 }
         ]
       },
-      flexibilidade: {
-        name: 'Flexibilidade',
-        attr: 'AGI',
-        tiers: [
-          { name: 'Mãos no Chão (Pike)', req: 'Palmas inteiras no solo, joelhos retos', xp: 70 },
-          { name: 'Agachamento Profundo (Squat)', req: '2 min confortável, calcanhares no chão', xp: 90 },
-          { name: 'Ombro & Ponte (Bridge)', req: '30s em ponte com braços estendidos', xp: 140 },
-          { name: 'Pancake (Peito perto do solo)', req: 'Pernas abertas, tronco a < 30° do chão', xp: 200 },
-          { name: 'Espacate Frontal (Front Split)', req: 'Quadril tocando o chão (ambos os lados)', xp: 300 },
-          { name: 'Espacate Lateral (Middle Split)', req: 'Abertura completa com controle ativo', xp: 450 }
-        ]
-      },
       handstand: {
         name: 'Handstand',
         attr: 'AGI',
         tiers: [
           { name: 'Wall Plank (45°)', req: '45s core travado', xp: 70 },
           { name: 'Chest-to-Wall Handstand', req: '45s corpo em linha reta', xp: 110 },
-          { name: 'Heel/Toe Pulls', req: '15s equilibrando fora da parede', xp: 150 },
+          { name: 'Heel/Toe Pulls', req: '15s soltando da parede', xp: 150 },
           { name: 'Freestanding Handstand', req: '20s livre no meio da sala', xp: 240 },
           { name: 'Wall HSPU', req: '8 reps amplitude completa', xp: 320 },
           { name: 'Freestanding HSPU', req: '3+ reps livres', xp: 520 }
         ]
       },
       frontlever: {
-        name: 'Front Lever',
+        name: 'F. Lever',
         attr: 'FOR',
         tiers: [
-          { name: 'Active Hang & Depressão', req: '35s ombros longe das orelhas', xp: 70 },
+          { name: 'Active Hang / Depressão', req: '35s ombros travados p/ baixo', xp: 70 },
           { name: 'Tuck Front Lever', req: '25s costas paralelas ao chão', xp: 110 },
           { name: 'Adv. Tuck Front Lever', req: '15s joelhos afastados do peito', xp: 180 },
           { name: 'One-Leg Front Lever', req: '12s cada perna', xp: 260 },
@@ -1336,51 +1239,52 @@
       },
       muscleup: {
         name: 'Muscle-Up',
-        attr: 'FOR',
+        attr: 'AGI',
         tiers: [
           { name: 'Barra Fixa Limpa', req: '10 reps queixo acima da barra', xp: 80 },
           { name: 'High Pull-up (Peito)', req: '6 reps peito tocando a barra', xp: 120 },
-          { name: 'Barra Explosiva (Esterno)', req: '5 reps puxada até o umbigo', xp: 180 },
+          { name: 'Barra Explosiva', req: '5 reps puxada até o esterno', xp: 180 },
           { name: 'Negative Muscle-Up', req: '5 descidas lentas (4s)', xp: 220 },
           { name: 'Bar Muscle-Up', req: '3 reps contínuas', xp: 320 },
-          { name: 'Strict Bar Muscle-Up', req: '3+ reps sem balanço', xp: 480 }
+          { name: 'Strict Muscle-Up', req: '3+ reps sem balanço', xp: 480 }
+        ]
+      },
+      flex: {
+        name: 'Flex',
+        attr: 'FLEX',
+        tiers: [
+          { name: 'Tocar os Pés (Pike Base)', req: '30s dedos nos pés c/ joelho reto', xp: 60 },
+          { name: 'Palmas no Chão (Full Pike)', req: '30s palmas espalmadas no chão', xp: 110 },
+          { name: 'Deep Squat & Quadril Livre', req: '2 min agachamento profundo relaxado', xp: 120 },
+          { name: 'Pancake (Peito no Chão)', req: '30s pernas abertas, tronco reto', xp: 200 },
+          { name: 'Espacate Frontal (Front Split)', req: '30s cada lado tocando o chão', xp: 320 },
+          { name: 'Espacate Lateral & Ponte', req: 'Middle Split completo + Ponte alta', xp: 480 }
         ]
       }
     };
 
-    const DEFAULT_GOALS = [
-      { id: 'g_w72',    cat: 'FÍSICO',     title: 'Atingir 72 kg secos (1ª etapa)', xp: 120, attr: 'VIT', done: false },
-      { id: 'g_w75',    cat: 'FÍSICO',     title: 'Atingir 75 kg secos (Shape Sung Jin-Woo)', xp: 300, attr: 'FOR', done: false },
-      { id: 'g_pull12', cat: 'CALISTENIA', title: '12 Barras Fixas limpas em série única', xp: 140, attr: 'FOR', done: false },
-      { id: 'g_tuck',   cat: 'CALISTENIA', title: 'Segurar Tuck Planche por 15 segundos', xp: 220, attr: 'AGI', done: false },
-      { id: 'g_fullp',  cat: 'CALISTENIA', title: 'Conquistar a Full Planche (5s)', xp: 600, attr: 'AGI', done: false },
-      { id: 'g_flex',   cat: 'FLEX',       title: 'Palmas inteiras no chão + Ponte completa', xp: 150, attr: 'AGI', done: false },
-      { id: 'g_split',  cat: 'FLEX',       title: 'Zerar o Espacate Frontal', xp: 300, attr: 'AGI', done: false },
-      { id: 'g_sat',    cat: 'TOP SCHOOL', title: 'Completar 100h acumuladas de estudo Top School EUA', xp: 250, attr: 'INT', done: false },
-      { id: 'g_sat15',  cat: 'TOP SCHOOL', title: 'Simulado SAT 1450+ (ou meta equivalente)', xp: 400, attr: 'INT', done: false },
-      { id: 'g_book',   cat: 'HÁBITO',     title: 'Concluir 3 livros inteiros (leitura diária)', xp: 160, attr: 'INT', done: false },
-      { id: 'g_str30',  cat: 'DISCIPLINA', title: 'Manter 30 dias de consistência sem falhar', xp: 300, attr: 'DIS', done: false }
+    const DAILY_QUESTS = [
+      { id: 'wake6',   text: 'Acordar às 06:00 sem adiar', xp: 15 },
+      { id: 'protein', text: 'Bater proteína (~140g) + superávit limpo', xp: 10 },
+      { id: 'water',   text: 'Beber 3,8L de água (calor 40°C)', xp: 10 },
+      { id: 'flex10',  text: 'Flexibilidade + punhos (10 min)', xp: 15 },
+      { id: 'sleep',   text: 'Dormir 7h30–8h (recuperação)', xp: 10 }
     ];
 
-    const ROUTINES = {
-      ferias: [
-        { time: '05:00', text: 'Acordar, água + café da manhã reforçado' },
-        { time: '07:00', text: 'Missa (foco espiritual e silêncio)' },
-        { time: '08:30', text: 'Treino Academia CAT + Calistenia' },
-        { time: '10:00', text: 'Piscina (refrescar pós-treino, sem nadar forte)' },
-        { time: '13:30', text: 'Bloco Profundo: Estudo Top School EUA' },
-        { time: '19:30', text: 'Flexibilidade (10–15 min) + Leitura + Meditação' },
-        { time: '21:30', text: 'Telas off & Dormir (recuperação total)' }
-      ],
-      aulas: [
-        { time: '05:30', text: 'Acordar, água + bloco rápido de revisão/leitura' },
-        { time: '07:15', text: 'Escola / Aulas regulares' },
-        { time: '16:30', text: 'Treino Academia + Calistenia (foco eficiente)' },
-        { time: '18:30', text: 'Bloco Profundo: Estudo Top School EUA' },
-        { time: '21:15', text: 'Flexibilidade (10 min) + Meditação + Leitura' },
-        { time: '22:00', text: 'Telas off & Dormir' }
-      ]
-    };
+    const GOALS_DEF = [
+      { id: 'g_first',   title: 'Primeiro Despertar', desc: 'Concluir seu primeiro treino em casa.', xp: 50, check: s => s.totalWorkouts >= 1, prog: s => [Math.min(1, s.totalWorkouts), 1] },
+      { id: 'g_streak7', title: 'Disciplina das 06h', desc: 'Manter 7 dias de streak.', xp: 120, check: s => s.streak >= 7, prog: s => [Math.min(7, s.streak), 7] },
+      { id: 'g_w15',     title: 'Caçador Consistente', desc: 'Completar 15 treinos totais.', xp: 150, check: s => s.totalWorkouts >= 15, prog: s => [Math.min(15, s.totalWorkouts), 15] },
+      { id: 'g_w50',     title: 'Forja Diária', desc: 'Completar 50 treinos totais.', xp: 350, check: s => s.totalWorkouts >= 50, prog: s => [Math.min(50, s.totalWorkouts), 50] },
+      { id: 'g_tuck',    title: 'Gravidade Quebrada', desc: 'Dominar Tuck Planche (estágio 3 de Planche).', xp: 220, check: s => (s.skills.planche || 0) >= 3, prog: s => [Math.min(3, s.skills.planche || 0), 3] },
+      { id: 'g_fullp',   title: 'Mestre da Planche', desc: 'Dominar Straddle ou Full Planche.', xp: 500, check: s => (s.skills.planche || 0) >= 5, prog: s => [Math.min(5, s.skills.planche || 0), 5] },
+      { id: 'g_pike',    title: 'Corpo Elástico', desc: 'Dominar Palmas no Chão (estágio 2 de Flex).', xp: 140, check: s => (s.skills.flex || 0) >= 2, prog: s => [Math.min(2, s.skills.flex || 0), 2] },
+      { id: 'g_split',   title: 'Flexibilidade de Elite', desc: 'Dominar Espacate Frontal (estágio 5 de Flex).', xp: 340, check: s => (s.skills.flex || 0) >= 5, prog: s => [Math.min(5, s.skills.flex || 0), 5] },
+      { id: 'g_kg72',    title: 'Primeira Evolução Física', desc: 'Alcançar 72 kg secos no registro de peso.', xp: 180, check: s => s.profile.weight >= 72, prog: s => [Math.min(72, s.profile.weight), 72] },
+      { id: 'g_kg75',    title: 'Shape Sung Jin-Woo', desc: 'Alcançar 75 kg secos mantendo definição.', xp: 350, check: s => s.profile.weight >= 75, prog: s => [Math.min(75, s.profile.weight), 75] },
+      { id: 'g_rankB',   title: 'Rank B Alcançado', desc: 'Chegar ao Nível 25 (Mestre da Calistenia).', xp: 250, check: s => s.level >= 25, prog: s => [Math.min(25, s.level), 25] },
+      { id: 'g_rankS',   title: 'Caçador Rank-S', desc: 'Chegar ao Nível 47.', xp: 600, check: s => s.level >= 47, prog: s => [Math.min(47, s.level), 47] }
+    ];
 
     const DAYS = ['SEG', 'TER', 'QUA', 'QUI', 'SEX', 'SÁB', 'DOM'];
 
@@ -1398,7 +1302,7 @@
     }
 
     function xpNeededForLevel(lvl) {
-      return Math.round(150 + (lvl - 1) * 45 + Math.pow(lvl - 1, 1.35) * 12);
+      return Math.round(140 + (lvl - 1) * 45 + Math.pow(lvl - 1, 1.35) * 12);
     }
 
     function getRankForLevel(lvl) {
@@ -1409,112 +1313,236 @@
       return current;
     }
 
-    function getDailyQuestsList() {
-      const c = state.habitsConfig;
-      const isFerias = state.routineMode === 'ferias';
-      return [
-        { id: 'wake',    text: `Acordar às ${c.wake}`, sub: 'Disciplina matinal', attr: 'DIS', xp: 15 },
-        { id: 'spirit',  text: isFerias ? 'Ir à Missa (07:00)' : 'Oração / Momento Espiritual', sub: 'Equilíbrio interior', attr: 'ESP', xp: 15 },
-        { id: 'study',   text: `Estudar p/ Top School EUA (${c.study}h)`, sub: 'Foco sem distrações', attr: 'INT', xp: 25 },
-        { id: 'flex',    text: 'Flexibilidade & Punhos (10–15 min)', sub: 'Alongamento ativo + punhos', attr: 'AGI', xp: 15 },
-        { id: 'read',    text: `Ler ${c.pages} páginas`, sub: 'Expansão mental', attr: 'INT', xp: 15 },
-        { id: 'med',     text: `Meditação (${c.med} min)`, sub: 'Clareza mental', attr: 'ESP', xp: 15, timerSec: c.med * 60 },
-        { id: 'social',  text: `Redes sociais ≤ ${c.social} min`, sub: 'Controle de dopamina', attr: 'DIS', xp: 20 },
-        { id: 'water',   text: `Beber ${c.water}L de água + Proteína`, sub: 'Calor 40°C & recuperação', attr: 'VIT', xp: 15 }
-      ];
-    }
-
-    function buildProgramFromDiagnosis(diag) {
-      const hybrid = diag.mode === 'hybrid';
-      const pushReps = Math.max(6, Math.min(15, Math.round(diag.pushups * 0.65) || 8));
-      const pullReps = Math.max(3, Math.min(12, Math.round(diag.pullups * 0.7) || 4));
-      const dipReps  = Math.max(4, Math.min(14, Math.round(diag.dips * 0.7) || 6));
+    function buildHomeProgram(diag) {
+      const hasBar = diag.mode === 'home_bar';
+      const pushReps = Math.max(6, Math.min(16, Math.round(diag.pushups * 0.65) || 8));
+      const pullReps = Math.max(4, Math.min(12, Math.round(diag.pullups * 0.7) || 5));
+      const dipReps  = Math.max(5, Math.min(14, Math.round(diag.dips * 0.7) || 6));
       const leanSec  = Math.max(10, Math.min(30, Math.round(diag.plancheLean * 0.8) || 12));
       const hollowSec = Math.max(15, Math.min(45, Math.round(diag.hollow * 0.8) || 20));
-      const pressKg = hybrid ? Math.max(10, diag.pressKg || 24) : 0;
-      const squatKg = hybrid ? Math.max(20, diag.squatKg || 30) : 0;
-      const latKg = hybrid ? Math.max(4, diag.latKg || 6) : 0;
+      const squatReps = Math.max(8, Math.min(15, Math.round(diag.squatReps * 0.8) || 10));
 
       return [
+        // 0: SEG
         {
           day: 'DIA 1 // SEGUNDA',
-          title: 'Push, Planche & Mobilidade Ombro',
-          subtitle: 'Força de empurrar, deltoide anterior e protração escapular.',
+          title: 'Push, Planche & Flex Ombros',
+          subtitle: '100% em casa: força de braço reto, peitoral, ombros e abertura torácica.',
           exercises: [
-            { id: 'seg_planche', name: 'Planche Lean (Braços Retos)', attr: 'AGI', type: 'time', sets: 4, target: leanSec, minT: 10, maxT: 30, weight: 0, rest: 90, tip: 'Escápulas empurradas para fora, cotovelos travados, ombros à frente dos punhos.' },
-            { id: 'seg_pppu', name: 'Pseudo Planche Push-ups', attr: 'FOR', type: 'reps', sets: 4, target: Math.max(5, Math.min(10, Math.round(pushReps * 0.6))), minT: 5, maxT: 12, weight: 0, rest: 90, tip: 'Mãos na linha da cintura. Desça mantendo o corpo inclinado à frente.' },
-            { id: 'seg_chest', name: hybrid ? 'Supino Inclinado (Halter/Barra)' : 'Flexão Declinada', attr: 'FOR', type: 'reps', sets: 3, target: hybrid ? 8 : pushReps, minT: 8, maxT: 12, weight: hybrid ? Math.round(pressKg * 0.85) : 0, rest: 90, tip: 'Constrói peito superior preenchido.' },
-            { id: 'seg_lat', name: hybrid ? 'Elevação Lateral (Halteres)' : 'Pike Push-up', attr: 'FOR', type: 'reps', sets: 4, target: hybrid ? 12 : Math.max(6, Math.round(pushReps * 0.5)), minT: hybrid ? 10 : 6, maxT: hybrid ? 15 : 12, weight: hybrid ? latKg : 0, rest: 60, tip: 'Largura de ombros (V-Taper estilo Sung Jin-Woo).' },
-            { id: 'seg_dips', name: 'Paralelas (Dips)', attr: 'FOR', type: 'reps', sets: 3, target: dipReps, minT: 6, maxT: 12, weight: 0, rest: 90, tip: 'Controle na descida até 90°.' },
-            { id: 'seg_flex', name: 'Flex: Abertura de Peito & Ombros (Bastão)', attr: 'AGI', type: 'time', sets: 2, target: 45, minT: 30, maxT: 60, weight: 0, rest: 30, tip: 'Solte ombros e punhos antes de ir se refrescar na piscina.' }
+            {
+              id: 'seg_planche', name: 'Planche Lean (Chão)', attr: 'TEN', type: 'time',
+              sets: 4, target: leanSec, minT: 10, maxT: 30, weight: 0, rest: 90,
+              tip: 'Escápulas protraídas (empurrando o chão), cotovelos 100% travados, ombros à frente dos punhos.'
+            },
+            {
+              id: 'seg_pppu', name: 'Pseudo Planche Push-ups', attr: 'FOR', type: 'reps',
+              sets: 4, target: Math.max(5, Math.min(10, Math.round(pushReps * 0.6))), minT: 5, maxT: 12, weight: 0, rest: 90,
+              tip: 'Mãos próximas à cintura apontando levemente p/ fora. Use mochila com peso quando passar de 12.'
+            },
+            {
+              id: 'seg_pike', name: 'Pike Push-up (Ombros)', attr: 'FOR', type: 'reps',
+              sets: 4, target: Math.max(6, Math.round(pushReps * 0.5)), minT: 6, maxT: 12, weight: 0, rest: 90,
+              tip: 'Quadril alto em V invertido. Constrói ombros largos e força vertical para HSPU.'
+            },
+            {
+              id: 'seg_dips', name: 'Dips entre 2 Cadeiras Firmes', attr: 'FOR', type: 'reps',
+              sets: 3, target: dipReps, minT: 6, maxT: 12, weight: 0, rest: 90,
+              tip: 'Apoie as cadeiras contra a parede ou com peso nos assentos para estabilidade total.'
+            },
+            {
+              id: 'seg_hollow', name: 'Hollow Body Hold', attr: 'CON', type: 'time',
+              sets: 3, target: hollowSec, minT: 15, maxT: 45, weight: 0, rest: 60,
+              tip: 'Lombar colada no chão. Base de tensão corporal para a Planche.'
+            },
+            {
+              id: 'seg_flex', name: 'Flexibilidade: Peito/Ombros + Punhos', attr: 'FLEX', type: 'time',
+              sets: 2, target: 45, minT: 30, maxT: 90, weight: 0, rest: 30,
+              tip: 'Butcher’s block (cotovelos na cadeira) + alongamento de punhos em todas as direções.'
+            }
           ]
         },
+        // 1: TER
         {
           day: 'DIA 2 // TERÇA',
-          title: 'Pull, V-Taper & Front Lever',
-          subtitle: 'Dorsais largas, força de puxada e estabilidade escapular.',
+          title: 'Pull, Costas em V & Flex Posterior',
+          subtitle: hasBar ? 'Dorsais largas na barra fixa, Front Lever e alongamento de posteriores.' : 'Puxadas em casa (mesa firme / toalha na porta), costas em V e posteriores.',
           exercises: [
-            { id: 'ter_pullup', name: 'Barra Fixa Pronada (Pull-up)', attr: 'FOR', type: 'reps', sets: 4, target: pullReps, minT: 4, maxT: 12, weight: 0, rest: 120, tip: 'Amplitude total, sem balanço.' },
-            { id: 'ter_fl', name: 'Tuck Front Lever Hold', attr: 'AGI', type: 'time', sets: 4, target: 12, minT: 8, maxT: 25, weight: 0, rest: 90, tip: 'Braços retos, costas paralelas ao chão.' },
-            { id: 'ter_row', name: hybrid ? 'Remada Curvada / Máquina' : 'Remada Australiana', attr: 'FOR', type: 'reps', sets: 3, target: 10, minT: 8, maxT: 12, weight: hybrid ? Math.max(20, Math.round(pressKg * 0.9)) : 0, rest: 90, tip: 'Esmague as escápulas por 1s no topo.' },
-            { id: 'ter_rear', name: hybrid ? 'Face Pull / Crucifixo Inverso' : 'Retração Escapular na Barra', attr: 'VIT', type: 'reps', sets: 3, target: 14, minT: 12, maxT: 18, weight: hybrid ? Math.max(4, Math.round(latKg * 0.8)) : 0, rest: 60, tip: 'Protege o ombro para a Planche.' },
-            { id: 'ter_biceps', name: hybrid ? 'Rosca Direta / Martelo' : 'Chin-up Isometria + Negativa', attr: 'FOR', type: 'reps', sets: 3, target: hybrid ? 10 : Math.max(4, pullReps), minT: hybrid ? 8 : 4, maxT: 12, weight: hybrid ? Math.max(8, Math.round(latKg * 1.4)) : 0, rest: 60, tip: 'Fortalece o tendão distal do bíceps.' },
-            { id: 'ter_hollow', name: 'Hollow Body Hold', attr: 'AGI', type: 'time', sets: 3, target: hollowSec, minT: 15, maxT: 45, weight: 0, rest: 60, tip: 'Lombar colada no chão.' }
+            {
+              id: 'ter_pull', name: hasBar ? 'Barra Fixa Pronada' : 'Remada Invertida na Mesa Firme', attr: 'FOR', type: 'reps',
+              sets: 4, target: pullReps, minT: 5, maxT: 12, weight: 0, rest: 120,
+              tip: hasBar ? 'Braços estendidos embaixo, queixo acima da barra.' : 'Deite sob uma mesa firme, segure a borda e puxe o peito até encostar. Quando bater 12, eleve os pés.'
+            },
+            {
+              id: 'ter_fl', name: hasBar ? 'Tuck Front Lever Hold' : 'Prancha Reversa + Retração Escapular', attr: 'TEN', type: 'time',
+              sets: 4, target: 15, minT: 10, maxT: 30, weight: 0, rest: 90,
+              tip: hasBar ? 'Braços retos, costas paralelas ao solo, joelhos recolhidos.' : 'Mãos no chão atrás do corpo, eleve o quadril travando escápulas e posteriores.'
+            },
+            {
+              id: 'ter_chin', name: hasBar ? 'Barra Fixa Supinada (Chin-up)' : 'Puxada Isométrica c/ Toalha na Porta', attr: 'FOR', type: 'reps',
+              sets: 3, target: Math.max(5, pullReps), minT: 5, maxT: 12, weight: 0, rest: 90,
+              tip: hasBar ? 'Foco em dorsais inferiores e bíceps.' : 'Prenda uma toalha firme na maçaneta/porta, incline o corpo para trás e puxe esmagando as costas.'
+            },
+            {
+              id: 'ter_rear', name: 'Superman / Y-T-W no Chão', attr: 'VIT', type: 'reps',
+              sets: 3, target: 14, minT: 12, maxT: 20, weight: 0, rest: 60,
+              tip: 'Deitado de bruços, levante braços formando Y, T e W. Protege os ombros e melhora a postura.'
+            },
+            {
+              id: 'ter_core', name: hasBar ? 'Elevação de Pernas na Barra' : 'V-Ups / Elevação de Pernas no Chão', attr: 'CON', type: 'reps',
+              sets: 3, target: 10, minT: 8, maxT: 16, weight: 0, rest: 60,
+              tip: 'Controle total na descida sem tirar a lombar do alinhamento.'
+            },
+            {
+              id: 'ter_flex', name: 'Flexibilidade: Pike (Posteriores)', attr: 'FLEX', type: 'time',
+              sets: 3, target: 45, minT: 30, maxT: 90, weight: 0, rest: 30,
+              tip: 'Em pé ou sentado, pernas retas, leve o umbigo em direção às coxas (sem curvar só o pescoço).'
+            }
           ]
         },
+        // 2: QUA
         {
           day: 'DIA 3 // QUARTA',
-          title: 'Pernas Atlético, Core & Flexibilidade',
-          subtitle: 'Força relativa de pernas + abertura de quadril e posteriores.',
+          title: 'Pernas Atlético, L-Sit & Espacate',
+          subtitle: 'Força unilateral de pernas (sem precisar de barra), core e abertura de quadril.',
           exercises: [
-            { id: 'qua_squat', name: hybrid ? 'Agachamento Livre / Hack' : 'Agachamento Búlgaro', attr: 'FOR', type: 'reps', sets: 4, target: 8, minT: 6, maxT: 12, weight: hybrid ? squatKg : 0, rest: 120, tip: 'Profundidade completa e subida forte.' },
-            { id: 'qua_rdl', name: hybrid ? 'Stiff / Levantamento Romeno' : 'Ponte de Glúteo Unilateral', attr: 'FOR', type: 'reps', sets: 3, target: 10, minT: 8, maxT: 12, weight: hybrid ? Math.round(squatKg * 0.8) : 0, rest: 90, tip: 'Ganha força e alonga posteriores ao mesmo tempo.' },
-            { id: 'qua_split', name: 'Afundo / Búlgaro', attr: 'VIT', type: 'reps', sets: 3, target: 10, minT: 8, maxT: 12, weight: hybrid ? Math.max(8, Math.round(latKg * 1.5)) : 0, rest: 75, tip: '10 reps por perna.' },
-            { id: 'qua_lsit', name: 'L-Sit (Tuck ou Solo/Paralete)', attr: 'AGI', type: 'time', sets: 4, target: 15, minT: 10, maxT: 30, weight: 0, rest: 75, tip: 'Depressão escapular forte e compressão de abdômen.' },
-            { id: 'qua_pikeflex', name: 'Flex: Pike + Pancake + Espacate Frontal', attr: 'AGI', type: 'time', sets: 3, target: 45, minT: 30, maxT: 60, weight: 0, rest: 30, tip: 'Respire fundo e relaxe na posição para ganhar amplitude real.' }
+            {
+              id: 'qua_bulg', name: 'Agachamento Búlgaro (Pé na Cadeira)', attr: 'FOR', type: 'reps',
+              sets: 4, target: squatReps, minT: 8, maxT: 15, weight: 0, rest: 90,
+              tip: 'Reps por perna. Quando bater 15, coloque livros/garrafas numa mochila nas costas.'
+            },
+            {
+              id: 'qua_pistol', name: 'Pistol Squat Assistido / Negativa', attr: 'AGI', type: 'reps',
+              sets: 3, target: 6, minT: 5, maxT: 10, weight: 0, rest: 90,
+              tip: 'Agachamento unilateral segurando leve na porta/parede. Força atlética pura.'
+            },
+            {
+              id: 'qua_glute', name: 'Ponte de Glúteo Unilateral (Posterior)', attr: 'FOR', type: 'reps',
+              sets: 3, target: 12, minT: 10, maxT: 18, weight: 0, rest: 60,
+              tip: 'Calcanhar no chão ou na cadeira, suba o quadril contraindo bem o posterior.'
+            },
+            {
+              id: 'qua_calf', name: 'Panturrilha Unilateral no Degrau', attr: 'VIT', type: 'reps',
+              sets: 4, target: 15, minT: 12, maxT: 22, weight: 0, rest: 45,
+              tip: 'Amplitude completa com 1s de pausa no topo.'
+            },
+            {
+              id: 'qua_lsit', name: 'L-Sit (Chão ou entre Cadeiras)', attr: 'CON', type: 'time',
+              sets: 4, target: 15, minT: 10, maxT: 30, weight: 0, rest: 75,
+              tip: 'Comece no Tuck L-Sit empurrando os ombros para baixo.'
+            },
+            {
+              id: 'qua_flex', name: 'Flexibilidade: Quadril, Pancake & Espacate', attr: 'FLEX', type: 'time',
+              sets: 3, target: 45, minT: 30, maxT: 90, weight: 0, rest: 30,
+              tip: 'Afundo profundo (psoas) + Frog Stretch (adutores) + treino de espacate frontal.'
+            }
           ]
         },
+        // 3: QUI
         {
           day: 'DIA 4 // QUINTA',
-          title: 'Skill Day, Punhos & Flexibilidade Ativa',
-          subtitle: 'Treino técnico leve para acelerar Handstand, Planche e mobilidade.',
+          title: 'Skill Day, Handstand & Flexibilidade Profunda',
+          subtitle: 'Dia técnico em casa: equilíbrio invertido, saúde articular e grande ganho de flexibilidade.',
           exercises: [
-            { id: 'qui_wrists', name: 'Condicionamento de Punhos', attr: 'AGI', type: 'reps', sets: 3, target: 12, minT: 10, maxT: 20, weight: 0, rest: 45, tip: 'Base contra dores na Planche e Handstand.' },
-            { id: 'qui_hs', name: 'Handstand (Peito p/ Parede)', attr: 'AGI', type: 'time', sets: 4, target: 25, minT: 15, maxT: 45, weight: 0, rest: 90, tip: 'Linha reta, dedos firmes no solo.' },
-            { id: 'qui_scap', name: 'Scapular Push-ups (Protração)', attr: 'AGI', type: 'reps', sets: 3, target: 15, minT: 12, maxT: 20, weight: 0, rest: 45, tip: 'Braços travados o tempo todo.' },
-            { id: 'qui_bridge', name: 'Flex: Ponte (Bridge) & Quadril Profundo', attr: 'AGI', type: 'time', sets: 3, target: 30, minT: 20, maxT: 60, weight: 0, rest: 45, tip: 'Mobilidade de coluna torácica e quadril.' }
+            {
+              id: 'qui_wrists', name: 'Condicionamento de Punhos', attr: 'TEN', type: 'reps',
+              sets: 3, target: 14, minT: 12, maxT: 20, weight: 0, rest: 45,
+              tip: 'Apoio palmar, dorso da mão (suave) e elevações de punho no chão.'
+            },
+            {
+              id: 'qui_hs', name: 'Handstand Peito p/ Parede', attr: 'AGI', type: 'time',
+              sets: 4, target: 25, minT: 15, maxT: 45, weight: 0, rest: 90,
+              tip: 'Empurre o chão com os ombros, abdômen travado, pontas dos pés na parede.'
+            },
+            {
+              id: 'qui_scap', name: 'Scapular Push-ups (Protração)', attr: 'TEN', type: 'reps',
+              sets: 3, target: 15, minT: 12, maxT: 22, weight: 0, rest: 45,
+              tip: 'Braços retos; mova apenas as escápulas.'
+            },
+            {
+              id: 'qui_flex1', name: 'Sessão Flex: Pike + Pancake', attr: 'FLEX', type: 'time',
+              sets: 3, target: 60, minT: 45, maxT: 90, weight: 0, rest: 30,
+              tip: 'Respire fundo e solte o ar relaxando 1cm mais fundo a cada expiração.'
+            },
+            {
+              id: 'qui_flex2', name: 'Sessão Flex: Ponte (Coluna & Ombros)', attr: 'FLEX', type: 'time',
+              sets: 3, target: 30, minT: 20, maxT: 60, weight: 0, rest: 45,
+              tip: 'Comece na ponte de ombros ou ponte completa empurrando o peito para frente.'
+            }
           ]
         },
+        // 4: SEX
         {
           day: 'DIA 5 // SEXTA',
           title: 'Upper Estético (Shape Sung Jin-Woo)',
-          subtitle: 'Volume focado em ombros, peito superior e dorsais.',
+          subtitle: 'Volume focado em peito superior, ombros largos, braços e costas definidas.',
           exercises: [
-            { id: 'sex_dips', name: hybrid ? 'Paralelas com Carga / Supino Reto' : 'Paralelas (Hipertrofia)', attr: 'FOR', type: 'reps', sets: 4, target: dipReps, minT: 6, maxT: 12, weight: 0, rest: 90, tip: 'Ao bater 12 reps limpas, o Sistema sobe a carga.' },
-            { id: 'sex_chin', name: 'Barra Fixa Supinada (Chin-up)', attr: 'FOR', type: 'reps', sets: 4, target: Math.max(4, pullReps + 1), minT: 5, maxT: 12, weight: 0, rest: 90, tip: 'Foco em dorsais e bíceps.' },
-            { id: 'sex_ohp', name: hybrid ? 'Desenvolvimento Ombros (Halter)' : 'Pike Push-up Elevado', attr: 'FOR', type: 'reps', sets: 3, target: 8, minT: 6, maxT: 12, weight: hybrid ? Math.max(12, Math.round(pressKg * 0.6)) : 0, rest: 90, tip: 'Transfere direto para HSPU e Planche.' },
-            { id: 'sex_lat', name: hybrid ? 'Elevação Lateral (Controle)' : 'Flexão Arqueiro', attr: 'FOR', type: 'reps', sets: 4, target: hybrid ? 14 : 6, minT: hybrid ? 12 : 5, maxT: hybrid ? 18 : 10, weight: hybrid ? latKg : 0, rest: 60, tip: 'Tensão constante no deltoide lateral.' },
-            { id: 'sex_pppu', name: 'Pseudo Planche Push-ups (Pausa 2s)', attr: 'AGI', type: 'reps', sets: 3, target: Math.max(5, Math.round(pushReps * 0.55)), minT: 5, maxT: 12, weight: 0, rest: 90, tip: 'Segure 2 segundos no topo em protração máxima.' }
+            {
+              id: 'sex_decl', name: 'Flexão Declinada (Pés na Cadeira)', attr: 'FOR', type: 'reps',
+              sets: 4, target: pushReps, minT: 8, maxT: 15, weight: 0, rest: 90,
+              tip: 'Enche o peitoral superior e deltoide anterior. Descida lenta de 2s.'
+            },
+            {
+              id: 'sex_archer', name: 'Flexão Arqueiro (Archer Push-up)', attr: 'FOR', type: 'reps',
+              sets: 3, target: Math.max(4, Math.round(pushReps * 0.35)), minT: 4, maxT: 10, weight: 0, rest: 90,
+              tip: 'Reps por lado. Alta tensão unilateral em peito e ombros.'
+            },
+            {
+              id: 'sex_pull', name: hasBar ? 'Barra Fixa Aberta (Foco V-Taper)' : 'Remada Australiana Aberta (Mesa)', attr: 'FOR', type: 'reps',
+              sets: 4, target: Math.max(4, pullReps), minT: 5, maxT: 12, weight: 0, rest: 90,
+              tip: 'Pegada um pouco mais larga que os ombros para expandir as dorsais.'
+            },
+            {
+              id: 'sex_diamond', name: 'Flexão Diamante (Tríceps & Peito)', attr: 'FOR', type: 'reps',
+              sets: 3, target: Math.max(6, Math.round(pushReps * 0.55)), minT: 6, maxT: 14, weight: 0, rest: 75,
+              tip: 'Mãos formando um triângulo abaixo do peito. Cotovelos rentes ao corpo.'
+            },
+            {
+              id: 'sex_bag', name: 'Elevação Lateral c/ Mochila/Garrafas', attr: 'FOR', type: 'reps',
+              sets: 4, target: 14, minT: 12, maxT: 20, weight: 4, rest: 60,
+              tip: 'Use 2 garrafas de água/areia ou mochila unilateral. Essencial para largura de ombros.'
+            }
           ]
         },
+        // 5: SAB
         {
           day: 'DIA 6 // SÁBADO',
-          title: 'Calistenia Avançada & Explosão',
-          subtitle: 'Planche, puxada explosiva de Muscle-Up e compressão.',
+          title: 'Calistenia Avançada, Planche & Core',
+          subtitle: 'Treino de habilidades de elite + compressão de core para Planche e L-Sit.',
           exercises: [
-            { id: 'sab_planche', name: 'Isometria de Planche (Nível Atual)', attr: 'AGI', type: 'time', sets: 5, target: Math.max(10, leanSec), minT: 8, maxT: 30, weight: 0, rest: 120, tip: 'Qualidade máxima em cada série.' },
-            { id: 'sab_explosive', name: 'Barra Fixa Explosiva (Peito na Barra)', attr: 'FOR', type: 'reps', sets: 4, target: Math.max(3, Math.round(pullReps * 0.6)), minT: 3, maxT: 8, weight: 0, rest: 120, tip: 'Base direta do Muscle-Up.' },
-            { id: 'sab_pike', name: 'Pike Push-up / Negativa HSPU', attr: 'AGI', type: 'reps', sets: 3, target: 6, minT: 5, maxT: 10, weight: 0, rest: 90, tip: 'Cabeça à frente das mãos.' },
-            { id: 'sab_comp', name: 'Compressão de Core (Seated Pike Lifts)', attr: 'AGI', type: 'reps', sets: 3, target: 12, minT: 10, maxT: 20, weight: 0, rest: 60, tip: 'Constrói força de flexibilidade ativa.' }
+            {
+              id: 'sab_planche', name: 'Isometria de Planche (Nível Atual)', attr: 'TEN', type: 'time',
+              sets: 5, target: Math.max(10, leanSec), minT: 8, maxT: 30, weight: 0, rest: 120,
+              tip: 'Máxima qualidade técnica. Pare antes de perder o alinhamento ou dobrar o cotovelo.'
+            },
+            {
+              id: 'sab_exp', name: hasBar ? 'Barra Fixa Explosiva (Peito)' : 'Flexão Explosiva / Palmas', attr: 'AGI', type: 'reps',
+              sets: 4, target: Math.max(4, Math.round(pullReps * 0.65)), minT: 4, maxT: 10, weight: 0, rest: 105,
+              tip: 'Velocidade máxima na fase concêntrica para recrutar fibras rápidas.'
+            },
+            {
+              id: 'sab_comp', name: 'Seated Pike Lifts (Compressão)', attr: 'CON', type: 'reps',
+              sets: 3, target: 12, minT: 10, maxT: 20, weight: 0, rest: 60,
+              tip: 'Sentado, pernas retas, mãos ao lado dos joelhos: levante as pernas do chão. Une força + flexibilidade.'
+            },
+            {
+              id: 'sab_flex', name: 'Flexibilidade: Espacate Frontal + Lateral', attr: 'FLEX', type: 'time',
+              sets: 3, target: 45, minT: 30, maxT: 90, weight: 0, rest: 30,
+              tip: 'Aqueça bem antes e mantenha a respiração calma na posição.'
+            }
           ]
         },
+        // 6: DOM
         {
           day: 'DIA 7 // DOMINGO',
-          title: 'Regeneração & Flexibilidade Completa',
-          subtitle: 'Descanso muscular, sono e sessão tranquila de alongamento.',
+          title: 'Regeneração & Mobilidade Full Body',
+          subtitle: 'Descanso dos tendões + soltura articular para começar segunda no 100%.',
           isRest: true,
           exercises: [
-            { id: 'dom_mob', name: 'Sessão de Flexibilidade Full-Body (15 min)', attr: 'VIT', type: 'time', sets: 1, target: 900, minT: 600, maxT: 1200, weight: 0, rest: 30, tip: 'Posteriores, quadril, ombros e punhos sem forçar dor.' }
+            {
+              id: 'dom_mob', name: 'Fluxo de Flexibilidade Completa (15 min)', attr: 'FLEX', type: 'time',
+              sets: 1, target: 900, minT: 600, maxT: 1200, weight: 0, rest: 30,
+              tip: 'Ombros, coluna, quadril, posteriores e tornozelos sem forçar dor aguda.'
+            }
           ]
         }
       ];
@@ -1523,17 +1551,17 @@
     function createInitialState(diag) {
       const score =
         (diag.pushups * 1.2) +
-        (diag.pullups * 3.5) +
-        (diag.dips * 2.5) +
+        (diag.pullups * 3.0) +
+        (diag.dips * 2.4) +
         (diag.plancheLean * 1.0) +
         (diag.hollow * 0.6) +
-        ((diag.squatKg || 0) * 0.4);
+        (diag.flex * 15);
 
       let startLevel = 1;
-      if (score >= 160) startLevel = 12;
-      else if (score >= 110) startLevel = 8;
-      else if (score >= 70) startLevel = 5;
-      else if (score >= 40) startLevel = 3;
+      if (score >= 150) startLevel = 11;
+      else if (score >= 105) startLevel = 7;
+      else if (score >= 65) startLevel = 5;
+      else if (score >= 38) startLevel = 3;
 
       return {
         profile: {
@@ -1541,47 +1569,42 @@
           height: Number(diag.height) || 181,
           weight: Number(diag.weight) || 68,
           startWeight: Number(diag.weight) || 68,
-          mode: diag.mode || 'hybrid'
-        },
-        routineMode: 'ferias',
-        habitsConfig: {
-          wake: '05:00',
-          study: 3,
-          pages: 15,
-          med: 10,
-          social: 45,
-          water: 3.8
+          mode: diag.mode || 'home_bar'
         },
         diagnosis: diag,
         level: startLevel,
         xp: 0,
         streak: 0,
         totalWorkouts: 0,
+        lastActiveDate: todayKey(),
         lastWorkoutDate: null,
         completedDaysThisWeek: {},
         attrs: {
-          FOR: Math.max(8, Math.round(8 + (diag.pushups + diag.pullups * 2 + diag.dips) * 0.22)),
-          AGI: Math.max(7, Math.round(7 + diag.plancheLean * 0.35)),
-          VIT: 10,
-          INT: 10,
-          ESP: 10,
-          DIS: 10
+          FOR: Math.max(8, Math.round(8 + (diag.pushups + diag.pullups * 2 + diag.dips) * 0.25)),
+          TEN: Math.max(6, Math.round(6 + diag.plancheLean * 0.35)),
+          AGI: Math.max(7, Math.round(7 + diag.pullups * 0.75)),
+          CON: Math.max(7, Math.round(7 + diag.hollow * 0.25)),
+          FLEX: Math.max(6, 6 + diag.flex * 6),
+          VIT: 10
         },
         skills: {
           planche: diag.plancheLean >= 30 ? 1 : 0,
-          flexibilidade: 0,
           handstand: 0,
           frontlever: 0,
-          muscleup: diag.pullups >= 10 ? 1 : 0
+          muscleup: diag.pullups >= 10 ? 1 : 0,
+          flex: diag.flex
         },
-        goals: JSON.parse(JSON.stringify(DEFAULT_GOALS)),
         dailyQuests: {
           date: todayKey(),
-          done: {},
-          evaluated: false
+          done: {}
         },
-        activePenalties: [],
-        program: buildProgramFromDiagnosis(diag),
+        penalty: {
+          active: false,
+          reason: '',
+          task: '35 Flexões + 35 Agachamentos + 3 min de Alongamento Pike'
+        },
+        claimedGoals: {},
+        program: buildHomeProgram(diag),
         history: []
       };
     }
@@ -1590,101 +1613,40 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
 
-    function checkDayRollover() {
+    function evaluateDayRollover() {
       const today = todayKey();
-      if (!state.dailyQuests) {
-        state.dailyQuests = { date: today, done: {}, evaluated: false };
-        return;
-      }
+      if (!state.dailyQuests) state.dailyQuests = { date: today, done: {} };
+
       if (state.dailyQuests.date !== today) {
-        // Evaluate previous day if not yet evaluated
-        if (!state.dailyQuests.evaluated) {
-          const quests = getDailyQuestsList();
-          const doneCount = Object.keys(state.dailyQuests.done || {}).length;
-          const ratio = doneCount / quests.length;
-          if (ratio < 0.7) {
-            triggerPenalty(
-              `Quest Diária incompleta em ${state.dailyQuests.date} (${doneCount}/${quests.length}).`,
-              '40 Flexões + 40 Agachamentos + 10 min de Alongamento'
-            );
-          }
+        const donePrev = Object.keys(state.dailyQuests.done || {}).length;
+        // If previous day's daily quests were not completed, activate penalty!
+        if (donePrev < DAILY_QUESTS.length) {
+          const missed = DAILY_QUESTS.length - donePrev;
+          state.penalty = {
+            active: true,
+            reason: `Você deixou ${missed} item(ns) da Quest Diária incompleto(s) em ${state.dailyQuests.date}.`,
+            task: `${20 + missed * 6} Flexões + ${20 + missed * 6} Agachamentos + 3 min de Flexibilidade`
+          };
         }
-        state.dailyQuests = { date: today, done: {}, evaluated: false };
+        state.dailyQuests = { date: today, done: {} };
+        state.lastActiveDate = today;
         saveState();
       }
 
-      // Check workout inactivity > 3 days
-      if (state.lastWorkoutDate) {
-        const prev = new Date(state.lastWorkoutDate + 'T00:00:00');
-        const cur = new Date(today + 'T00:00:00');
-        const diff = Math.floor((cur - prev) / (1000 * 60 * 60 * 24));
-        if (diff > 3 && !state.activePenalties.some(p => p.id === 'inactivity')) {
-          state.activePenalties.push({
-            id: 'inactivity',
-            reason: `Inatividade física há ${diff} dias.`,
-            task: 'Concluir 1 treino ou 50 Flexões + 50 Agachamentos'
-          });
+      // Also check inactivity > 2 days since last workout
+      if (state.lastWorkoutDate && !state.penalty.active) {
+        const last = new Date(state.lastWorkoutDate + 'T00:00:00');
+        const now = new Date(today + 'T00:00:00');
+        const diff = Math.floor((now - last) / (1000 * 60 * 60 * 24));
+        if (diff > 2) {
+          state.penalty = {
+            active: true,
+            reason: `Inatividade de treino detectada há ${diff} dias.`,
+            task: '40 Flexões + 40 Agachamentos + 60s Hollow Body'
+          };
           saveState();
         }
       }
-    }
-
-    function triggerPenalty(reason, task) {
-      state.xp = Math.max(0, state.xp - 25);
-      state.attrs.DIS = Math.max(1, state.attrs.DIS - 1);
-      state.streak = 0;
-      state.activePenalties.push({
-        id: 'pen_' + Date.now(),
-        reason,
-        task
-      });
-    }
-
-    function evaluateDayEnd() {
-      if (state.dailyQuests.evaluated) {
-        openSysModal('[DIA JÁ AVALIADO]', 'Tudo registrado', 'O dia de hoje já foi avaliado pelo Sistema. Descanse bem para amanhã!');
-        return;
-      }
-      const quests = getDailyQuestsList();
-      const doneCount = Object.keys(state.dailyQuests.done || {}).length;
-      state.dailyQuests.evaluated = true;
-
-      if (doneCount >= Math.ceil(quests.length * 0.75)) {
-        const bonus = doneCount === quests.length ? 45 : 20;
-        const res = addXp(bonus);
-        state.attrs.DIS += 1;
-        state.streak += 1;
-        saveState();
-        renderAll();
-        openSysModal(
-          '[DIA APROVADO]',
-          'Disciplina Mantida',
-          `Você concluiu <strong>${doneCount}/${quests.length}</strong> quests hoje.<br><br><strong>+${bonus} XP</strong> · <strong>DIS +1</strong> · Streak: <strong>${state.streak} dias</strong>` +
-          (res.leveledUp ? `<br><br><strong style="color:var(--accent);">LEVEL UP → Nível ${state.level}!</strong>` : '')
-        );
-      } else {
-        triggerPenalty(
-          `Apenas ${doneCount}/${quests.length} quests concluídas hoje.`,
-          '40 Flexões + 40 Agachamentos OU 24h Zero Redes Sociais'
-        );
-        saveState();
-        renderAll();
-        openSysModal(
-          '[PENALIDADE APLICADA]',
-          'Zona de Penalidade Ativada',
-          `Você concluiu apenas <strong>${doneCount}/${quests.length}</strong> quests.<br><br><span style="color:var(--danger);">-25 XP · DIS -1 · Streak zerado</span><br><br>Cumpra a missão de penalidade no topo da tela para restaurar sua honra.`
-        );
-      }
-    }
-
-    function clearPenalty(penId) {
-      state.activePenalties = state.activePenalties.filter(p => p.id !== penId);
-      if (penId === 'inactivity') state.lastWorkoutDate = todayKey();
-      const res = addXp(25);
-      state.attrs.DIS += 1;
-      saveState();
-      renderAll();
-      openSysModal('[PENALIDADE CUMPRIDA]', 'Ordem Restaurada', 'Você pagou o preço e voltou ao caminho.<br><br><strong>+25 XP</strong> · <strong>DIS +1</strong>' + (res.leveledUp ? '<br><strong>LEVEL UP!</strong>' : ''));
     }
 
     function loadState() {
@@ -1692,7 +1654,10 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           state = JSON.parse(raw);
-          checkDayRollover();
+          if (!state.claimedGoals) state.claimedGoals = {};
+          if (!state.penalty) state.penalty = { active: false, reason: '', task: '' };
+          if (state.attrs && typeof state.attrs.FLEX === 'undefined') state.attrs.FLEX = 8;
+          evaluateDayRollover();
           return true;
         }
       } catch (e) { console.error(e); }
@@ -1700,7 +1665,7 @@
     }
 
     function addXp(amount) {
-      state.xp += amount;
+      state.xp = Math.max(0, state.xp + amount);
       let leveledUp = false;
       const oldRank = getRankForLevel(state.level).rank;
       while (state.xp >= xpNeededForLevel(state.level)) {
@@ -1712,127 +1677,164 @@
       return { leveledUp, rankUp: newRank !== oldRank ? newRank : null };
     }
 
-    /* ==================== PIXEL ART CHARACTER RENDERER ==================== */
+    /* PENALTY SYSTEM */
+    function renderPenaltyBanner() {
+      const banner = document.getElementById('penaltyBanner');
+      if (state.penalty && state.penalty.active) {
+        banner.style.display = 'block';
+        document.getElementById('penaltyMessage').innerHTML =
+          `${state.penalty.reason}<br><br><strong>Missão de Sobrevivência:</strong> ${state.penalty.task}`;
+      } else {
+        banner.style.display = 'none';
+      }
+    }
+
+    function completePenaltyQuest() {
+      state.penalty.active = false;
+      state.lastWorkoutDate = todayKey();
+      const res = addXp(30);
+      state.attrs.VIT += 1;
+      saveState();
+      renderAll();
+      openSysModal(
+        '[PENALIDADE SUPERADA]',
+        'Sobrevivência Concluída',
+        'Você pagou o preço e saiu da Zona de Penalidade.<br><br><strong>+30 XP</strong> · <strong>VIT +1</strong>' +
+        (res.leveledUp ? `<br><strong>LEVEL UP → Nível ${state.level}!</strong>` : '')
+      );
+    }
+
+    function acceptPenaltyLoss() {
+      state.penalty.active = false;
+      state.xp = Math.max(0, state.xp - 25);
+      state.attrs.VIT = Math.max(1, state.attrs.VIT - 1);
+      state.streak = 0;
+      saveState();
+      renderAll();
+      openSysModal(
+        '[PUNIÇÃO APLICADA]',
+        'Penalidade Registrada',
+        'O Sistema descontou <strong>-25 XP</strong>, <strong>-1 VIT</strong> e zerou seu Streak. Retome o foco hoje.'
+      );
+    }
+
+    function triggerManualPenaltyTest() {
+      state.penalty = {
+        active: true,
+        reason: 'Falha voluntária registrada no Sistema.',
+        task: '35 Flexões + 35 Agachamentos + 3 min de Alongamento Pike'
+      };
+      saveState();
+      renderPenaltyBanner();
+      switchTab('treino');
+    }
+
+    /* PIXEL ART CHARACTER RENDERER (evolves by Rank stage 0..4) */
     function drawPixelCharacter() {
       const canvas = document.getElementById('pixelCanvas');
       if (!canvas || !state) return;
       const ctx = canvas.getContext('2d');
-      ctx.clearRect(0, 0, 32, 32);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
 
       const rankInfo = getRankForLevel(state.level);
-      const stage = rankInfo.stage; // 1 to 5
-      const bob = pixelFrame % 2 === 0 ? 0 : 1; // subtle breathing
+      const stage = rankInfo.stage; // 0 (F/E), 1 (D/C), 2 (B/A), 3 (S/SS), 4 (SSS)
+      const bob = pixelFrame % 2; // subtle breathing shift (0 or 1)
 
-      const p = (x, y, w, h, color) => {
+      const px = (x, y, w, h, color) => {
         ctx.fillStyle = color;
         ctx.fillRect(x, y, w, h);
       };
 
-      // Shadow under feet
-      p(10, 29, 12, 2, 'rgba(56, 189, 248, 0.16)');
-      if (stage >= 4) {
-        // Subtle shadow monarch wisps at feet
-        p(7, 28 + (bob ? 0 : 1), 3, 1, 'rgba(56, 189, 248, 0.45)');
-        p(22, 27 + bob, 3, 1, 'rgba(56, 189, 248, 0.45)');
-      }
+      const skin = '#e8be9e';
+      const skinDark = '#c99776';
+      const hair = '#0f172a';
+      const hairHi = '#1e293b';
+      const pants = '#1e293b';
+      const shoes = '#0f172a';
+      const accent = stage >= 3 ? '#f59e0b' : '#38bdf8';
 
-      // Aura particles for Stage 3+
+      // Ground shadow
+      px(5, 23, 11, 1, 'rgba(148,163,184,0.22)');
+
+      // Subtle aura outline for S / SS / SSS
       if (stage >= 3) {
-        const aColor = stage >= 5 ? 'rgba(56, 189, 248, 0.75)' : 'rgba(56, 189, 248, 0.4)';
-        p(5, 11 - bob, 1, 2, aColor);
-        p(26, 13 + bob, 1, 2, aColor);
-        if (stage >= 4) {
-          p(7, 6 + bob, 1, 1, aColor);
-          p(24, 7 - bob, 1, 1, aColor);
-        }
-        if (stage === 5) {
-          p(4, 18 + bob, 1, 3, aColor);
-          p(27, 17 - bob, 1, 3, aColor);
-        }
+        const aura = stage === 4 ? 'rgba(56, 189, 248, 0.35)' : 'rgba(245, 158, 11, 0.25)';
+        px(4, 7 + bob, 1, 9, aura);
+        px(16, 7 + bob, 1, 9, aura);
+        px(7, 1 + bob, 7, 1, aura);
       }
 
-      // Legs & Boots
-      const pantsColor = stage >= 3 ? '#0f172a' : '#1e293b';
-      const bootColor = '#0b0f17';
-      p(12, 21, 3, 7, pantsColor);
-      p(17, 21, 3, 7, pantsColor);
-      p(11, 27, 4, 2, bootColor);
-      p(17, 27, 4, 2, bootColor);
+      // Legs & Shoes
+      px(7, 16, 3, 6, pants);
+      px(11, 16, 3, 6, pants);
+      px(6, 22, 4, 1, shoes);
+      px(11, 22, 4, 1, shoes);
 
-      // Torso / Shoulders evolve in width & outfit!
-      const torsoY = 12 + bob;
-      if (stage === 1) {
-        // Slim beginner: dark grey hoodie/tee
-        p(12, torsoY, 8, 9, '#334155');
-        p(14, torsoY, 4, 9, '#475569');
-        // Arms
-        p(10, torsoY + 1, 2, 7, '#334155');
-        p(20, torsoY + 1, 2, 7, '#334155');
-        p(10, torsoY + 8, 2, 2, '#eab696');
-        p(20, torsoY + 8, 2, 2, '#eab696');
+      // Torso width grows with stage (V-taper progression!)
+      if (stage === 0) {
+        // Stage 0 (F/E): Lean starter, simple gray tee
+        px(7, 9 + bob, 7, 7, '#334155');
+        px(6, 9 + bob, 1, 5, skin); // slim arms
+        px(14, 9 + bob, 1, 5, skin);
+      } else if (stage === 1) {
+        // Stage 1 (D/C): Athletic tee, wider shoulders
+        px(6, 9 + bob, 9, 3, '#1e293b');
+        px(7, 12 + bob, 7, 4, '#1e293b');
+        px(8, 10 + bob, 5, 1, '#334155'); // chest line
+        px(5, 9 + bob, 1, 6, skin);
+        px(15, 9 + bob, 1, 6, skin);
       } else if (stage === 2) {
-        // Combatant: athletic jacket, slightly wider shoulders
-        p(11, torsoY, 10, 9, '#1e293b');
-        p(14, torsoY + 1, 4, 8, '#0f172a');
-        p(15, torsoY + 1, 2, 7, '#38bdf8'); // subtle zip line
-        p(9, torsoY + 1, 2, 7, '#1e293b');
-        p(21, torsoY + 1, 2, 7, '#1e293b');
-        p(9, torsoY + 8, 2, 2, '#eab696');
-        p(21, torsoY + 8, 2, 2, '#eab696');
+        // Stage 2 (B/A): Sung Jin-Woo athletic V-taper + dark compression/jacket
+        px(5, 9 + bob, 11, 3, '#0f172a');
+        px(6, 12 + bob, 9, 2, '#0f172a');
+        px(7, 14 + bob, 7, 2, '#1e293b');
+        px(8, 10 + bob, 5, 2, '#334155'); // chest definition
+        px(9, 13 + bob, 3, 2, '#1e293b'); // core
+        px(4, 9 + bob, 1, 6, skinDark);
+        px(16, 9 + bob, 1, 6, skinDark);
+        px(4, 9 + bob, 1, 3, '#0f172a'); // sleeves
+        px(16, 9 + bob, 1, 3, '#0f172a');
       } else {
-        // Stage 3, 4, 5: V-Taper Hunter / Sung Jin-Woo Coat
-        const coatColor = stage >= 4 ? '#0d131f' : '#162032';
-        const trimColor = stage >= 4 ? '#38bdf8' : '#64748b';
-        // Broad shoulders
-        p(10, torsoY, 12, 5, coatColor);
-        p(11, torsoY + 5, 10, 4, coatColor);
-        // Inner dark shirt
-        p(14, torsoY + 1, 4, 8, '#090d14');
-        // Collar / lapels
-        p(12, torsoY, 2, 3, trimColor);
-        p(18, torsoY, 2, 3, trimColor);
-        // Long coat tails for stage 4-5
-        if (stage >= 4) {
-          p(10, torsoY + 9, 2, 6, coatColor);
-          p(20, torsoY + 9, 2, 6, coatColor);
-        }
-        // Arms
-        p(8, torsoY + 1, 2, 7, coatColor);
-        p(22, torsoY + 1, 2, 7, coatColor);
-        p(8, torsoY + 8, 2, 2, '#eab696');
-        p(22, torsoY + 8, 2, 2, '#eab696');
+        // Stage 3 & 4 (S / SS / SSS): Hunter coat + broad V-taper + collar
+        px(5, 9 + bob, 11, 3, '#0f172a');
+        px(6, 12 + bob, 9, 4, '#0f172a');
+        px(6, 16, 1, 4, '#0f172a'); // coat tails
+        px(14, 16, 1, 4, '#0f172a');
+        px(8, 10 + bob, 5, 5, '#1e293b'); // inner fitted shirt
+        px(9, 10 + bob, 3, 1, accent);    // subtle system line
+        px(4, 9 + bob, 1, 6, '#0f172a');  // coat sleeves
+        px(16, 9 + bob, 1, 6, '#0f172a');
+        px(4, 15 + bob, 1, 1, skin);
+        px(16, 15 + bob, 1, 1, skin);
       }
 
-      // Neck & Head
-      const headY = 4 + bob;
-      p(15, headY + 7, 2, 2, '#d69e7e'); // neck
-      p(12, headY + 2, 8, 6, '#eab696'); // face
+      // Neck
+      px(9, 8 + bob, 3, 1, skinDark);
 
-      // Hair (sharp SJW style dark hair)
-      const hairColor = '#0c111b';
-      p(11, headY, 10, 3, hairColor);
-      p(11, headY + 2, 2, 3, hairColor);
-      p(19, headY + 2, 2, 3, hairColor);
-      p(13, headY - 1, 6, 1, hairColor);
-      p(14, headY + 2, 2, 1, hairColor); // bangs
+      // Head
+      px(8, 3 + bob, 5, 5, skin);
+      // Hair (SJW style sharp fringe)
+      px(7, 2 + bob, 7, 2, hair);
+      px(7, 4 + bob, 1, 2, hair);
+      px(13, 4 + bob, 1, 2, hair);
+      px(8, 3 + bob, 2, 1, hairHi);
+      px(11, 3 + bob, 2, 1, hair);
 
-      // Eyes (normal dark at Stage 1-2, subtle ice-blue at Stage 3, glowing blue at Stage 4-5)
-      const eyeColor = stage >= 4 ? '#38bdf8' : (stage === 3 ? '#7dd3fc' : '#0f172a');
-      p(13, headY + 4, 2, 1, eyeColor);
-      p(17, headY + 4, 2, 1, eyeColor);
-      if (stage >= 5) {
-        // Subtle blue eye trail
-        p(12, headY + 4, 1, 1, 'rgba(56, 189, 248, 0.5)');
-        p(19, headY + 4, 1, 1, 'rgba(56, 189, 248, 0.5)');
-      }
+      // Eyes (sharp; glowing subtle cyan at S/SS/SSS)
+      const eyeColor = stage >= 3 ? '#38bdf8' : '#0f172a';
+      px(9, 5 + bob, 1, 1, eyeColor);
+      px(11, 5 + bob, 1, 1, eyeColor);
+
+      // Update stage text
+      const nextRank = RANKS.find(r => r.stage > stage);
+      document.getElementById('pixelBox').className = 'pixel-box' + (stage >= 3 ? ' rank-s' : '');
+      document.getElementById('avatarStageTitle').textContent = `ESTÁGIO ${stage + 1}/5 // RANK ${rankInfo.rank}`;
+      document.getElementById('avatarDesc').textContent = rankInfo.desc;
+      document.getElementById('avatarNext').textContent = nextRank
+        ? `Próxima evolução visual: Rank ${nextRank.rank} (Nv.${nextRank.minLvl})`
+        : 'Evolução visual máxima alcançada!';
     }
 
-    setInterval(() => {
-      pixelFrame++;
-      drawPixelCharacter();
-    }, 650);
-
-    /* ==================== RENDER FUNCTIONS ==================== */
     function renderTopBar() {
       const rankInfo = getRankForLevel(state.level);
       const badge = document.getElementById('topRankBadge');
@@ -1846,123 +1848,6 @@
       document.getElementById('topXpBar').style.width = `${Math.min(100, Math.round((state.xp / needed) * 100))}%`;
     }
 
-    function renderPenalties() {
-      const banner = document.getElementById('penaltyBanner');
-      const list = document.getElementById('penaltyList');
-      if (!state.activePenalties || state.activePenalties.length === 0) {
-        banner.style.display = 'none';
-        return;
-      }
-      banner.style.display = 'block';
-      document.getElementById('penaltyCountTag').textContent = `${state.activePenalties.length} ATIVA${state.activePenalties.length > 1 ? 'S' : ''}`;
-      list.innerHTML = state.activePenalties.map(p => `
-        <div style="padding:8px 0; border-bottom:1px solid rgba(239,68,68,0.2);">
-          <div style="font-size:13px; color:var(--text); margin-bottom:4px;"><strong>Motivo:</strong> ${p.reason}</div>
-          <div style="font-size:12px; color:var(--text-dim); margin-bottom:8px;"><strong>Missão:</strong> ${p.task}</div>
-          <button class="btn danger-btn sm" onclick="clearPenalty('${p.id}')">Concluir Penalidade (+25 XP)</button>
-        </div>
-      `).join('');
-    }
-
-    function renderHoje() {
-      const rankInfo = getRankForLevel(state.level);
-      const stageInfo = AVATAR_STAGES[rankInfo.stage];
-      document.getElementById('avatarStageName').textContent = stageInfo.name;
-      document.getElementById('avatarStageDesc').textContent = stageInfo.desc;
-      document.getElementById('miniBody').textContent = `${(state.profile.height / 100).toFixed(2).replace('.', ',')}m · ${state.profile.weight}kg`;
-      document.getElementById('statusStreak').textContent = `${state.streak} DIAS STREAK`;
-      document.getElementById('modeBadge').textContent = state.routineMode === 'ferias' ? 'MODO FÉRIAS' : 'MODO AULAS (EUA)';
-      drawPixelCharacter();
-
-      // Attributes
-      const container = document.getElementById('attributesContainer');
-      container.innerHTML = Object.keys(ATTR_META).map(k => {
-        const val = state.attrs[k] || 0;
-        const pct = Math.min(100, Math.round((val / 100) * 100));
-        return `
-          <div>
-            <div class="attr-top">
-              <div><span class="attr-code">${k}</span><span style="color:var(--text-dim);">${ATTR_META[k]}</span></div>
-              <div class="attr-val">${val}</div>
-            </div>
-            <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>
-          </div>
-        `;
-      }).join('');
-
-      // Daily Quests
-      const quests = getDailyQuestsList();
-      const qList = document.getElementById('dailyQuestList');
-      qList.innerHTML = '';
-      let doneCount = 0;
-      quests.forEach(q => {
-        const isDone = !!state.dailyQuests.done[q.id];
-        if (isDone) doneCount++;
-        const div = document.createElement('div');
-        div.className = 'quest-item' + (isDone ? ' done' : '');
-        const timerBtn = q.timerSec && !isDone
-          ? `<button class="btn ghost sm" style="padding:4px 8px; font-size:11px;" onclick="startTimer(${q.timerSec}, 'MEDITAÇÃO')">▶ ${Math.round(q.timerSec/60)}m</button>`
-          : '';
-        div.innerHTML = `
-          <div class="quest-left" onclick="toggleDailyQuest('${q.id}', ${q.xp}, '${q.attr}')">
-            <div class="q-box">✓</div>
-            <div>
-              <div class="q-text" style="font-size:13.5px; font-weight:500;">${q.text}</div>
-              <div class="q-sub">${q.attr} · +${q.xp} XP</div>
-            </div>
-          </div>
-          ${timerBtn}
-        `;
-        qList.appendChild(div);
-      });
-      document.getElementById('questProgressTag').textContent = `${doneCount}/${quests.length}`;
-
-      // Routine Timeline
-      const tl = document.getElementById('routineTimeline');
-      const items = ROUTINES[state.routineMode] || ROUTINES.ferias;
-      tl.innerHTML = items.map((it, idx) => {
-        const displayTime = idx === 0 ? state.habitsConfig.wake : it.time;
-        return `
-          <div class="timeline-item">
-            <span class="time-chip">${displayTime}</span>
-            <span style="color:var(--text);">${it.text}</span>
-          </div>
-        `;
-      }).join('');
-
-      // Nutrition
-      const cals = Math.round((state.profile.weight * 39) / 50) * 50;
-      const prot = Math.round(state.profile.weight * 2.05);
-      document.getElementById('calTarget').textContent = `${cals.toLocaleString('pt-BR')} kcal`;
-      document.getElementById('protTarget').textContent = `${prot}g · ${state.habitsConfig.water}L`;
-      const delta = (state.profile.weight - state.profile.startWeight).toFixed(1);
-      const sign = Number(delta) > 0 ? '+' : '';
-      document.getElementById('weightDeltaText').textContent = `Evolução: ${sign}${delta} kg desde o diagnóstico (Meta: 74–77 kg secos)`;
-    }
-
-    function toggleDailyQuest(qId, xp, attr) {
-      if (state.dailyQuests.done[qId]) return;
-      state.dailyQuests.done[qId] = true;
-      state.attrs[attr] = (state.attrs[attr] || 0) + 1;
-      const res = addXp(xp);
-      saveState();
-      renderAll();
-      if (res.leveledUp) {
-        openSysModal('[LEVEL UP]', `Nível ${state.level} Alcançado`, `Sua consistência diária elevou seu nível!${res.rankUp ? `<br><br><strong style="color:var(--warn);">NOVO RANK: ${res.rankUp}!</strong>` : ''}`);
-      }
-    }
-
-    function logBodyWeight() {
-      const inp = document.getElementById('weightLogInput');
-      const val = parseFloat(inp.value);
-      if (!val || val < 35 || val > 200) return;
-      state.profile.weight = val;
-      inp.value = '';
-      saveState();
-      renderHoje();
-    }
-
-    /* ==================== WORKOUT TAB ==================== */
     function renderDayStrip() {
       const strip = document.getElementById('dayStrip');
       strip.innerHTML = '';
@@ -2010,24 +1895,27 @@
         const rows = ensureSessionInputs(ex);
         const allChecked = rows.every(r => r.done);
         const unit = ex.type === 'time' ? 's' : 'reps';
-        const weightLabel = ex.weight > 0 ? ` · ${ex.weight}kg` : ' · Peso Corporal';
+        const weightLabel = ex.weight > 0 ? ` · +${ex.weight}kg` : ' · Peso Corporal';
         const progBadge = ex.lastProgressed ? `<span class="tag prog">META: ${ex.lastProgressed}</span>` : '';
 
         const card = document.createElement('div');
         card.className = 'ex-card' + (exIndex === 0 ? ' open' : '') + (allChecked ? ' completed' : '');
         card.id = `card_${ex.id}`;
 
-        const rowsHtml = rows.map((r, sIdx) => `
-          <div class="set-row">
-            <div class="set-num">S${sIdx + 1}</div>
-            <input class="num-input" type="number" step="0.5" value="${r.weight}"
-              onchange="updateSetVal('${ex.id}', ${sIdx}, 'weight', this.value)" />
-            <input class="num-input" type="number" value="${r.reps}"
-              onchange="updateSetVal('${ex.id}', ${sIdx}, 'reps', this.value)" />
-            <button class="check-btn ${r.done ? 'checked' : ''}"
-              onclick="toggleSetDone('${ex.id}', ${sIdx}, ${ex.rest})">✓</button>
-          </div>
-        `).join('');
+        let rowsHtml = '';
+        rows.forEach((r, sIdx) => {
+          rowsHtml += `
+            <div class="set-row">
+              <div class="set-num">S${sIdx + 1}</div>
+              <input class="num-input" type="number" step="0.5" value="${r.weight}"
+                onchange="updateSetVal('${ex.id}', ${sIdx}, 'weight', this.value)" />
+              <input class="num-input" type="number" value="${r.reps}"
+                onchange="updateSetVal('${ex.id}', ${sIdx}, 'reps', this.value)" />
+              <button class="check-btn ${r.done ? 'checked' : ''}"
+                onclick="toggleSetDone('${ex.id}', ${sIdx}, ${ex.rest})">✓</button>
+            </div>
+          `;
+        });
 
         card.innerHTML = `
           <div class="ex-head" onclick="toggleExCard('${ex.id}')">
@@ -2039,12 +1927,15 @@
               </div>
               <div class="ex-target">${ex.sets} × ${ex.target}${unit}${weightLabel} · Descanso ${ex.rest}s</div>
             </div>
-            <div style="color:var(--text-muted); font-size:12px;">▾</div>
+            <div class="ex-chevron">▾</div>
           </div>
           <div class="ex-body">
             <div class="ex-tip">${ex.tip}</div>
             <div class="sets-header">
-              <span>SÉRIE</span><span>CARGA (KG)</span><span>${ex.type === 'time' ? 'SEGUNDOS' : 'REPS'}</span><span>OK</span>
+              <span>SÉRIE</span>
+              <span>CARGA (+KG)</span>
+              <span>${ex.type === 'time' ? 'SEGUNDOS' : 'REPS'}</span>
+              <span>OK</span>
             </div>
             ${rowsHtml}
           </div>
@@ -2059,7 +1950,8 @@
     }
 
     function updateSetVal(exId, setIdx, field, val) {
-      if (sessionInputs[exId]) sessionInputs[exId][setIdx][field] = Number(val) || 0;
+      if (!sessionInputs[exId]) return;
+      sessionInputs[exId][setIdx][field] = Number(val) || 0;
     }
 
     function toggleSetDone(exId, setIdx, restSec) {
@@ -2070,14 +1962,14 @@
       renderWorkout();
       const newCard = document.getElementById(`card_${exId}`);
       if (newCard && wasOpen) newCard.classList.add('open');
-      if (row.done && restSec > 0) startTimer(restSec, 'DESCANSO');
+      if (row.done && restSec > 0) startTimer(restSec);
     }
 
     function finishWorkout() {
       const dayPlan = state.program[selectedDayIdx];
       let totalDoneSets = 0;
       let progressions = [];
-      let attrGains = { FOR: 0, AGI: 0, VIT: 0 };
+      let attrGains = { FOR: 0, TEN: 0, AGI: 0, CON: 0, FLEX: 0, VIT: 0 };
 
       dayPlan.exercises.forEach(ex => {
         const rows = ensureSessionInputs(ex);
@@ -2092,28 +1984,29 @@
           if (allMet) {
             if (ex.type === 'time') {
               if (ex.target < ex.maxT) {
-                const inc = ex.target >= 300 ? 60 : (ex.target >= 20 ? 5 : 3);
+                const inc = ex.target >= 300 ? 60 : (ex.target >= 25 ? 5 : 3);
                 ex.target = Math.min(ex.maxT, minRepsDone + inc);
                 ex.lastProgressed = `+${inc}s`;
                 progressions.push(`${ex.name}: próximo alvo ${ex.target}s`);
               } else {
-                ex.lastProgressed = 'DOMINADO (Evoluir Skill)';
+                ex.lastProgressed = 'TETO (Evoluir Skill)';
                 progressions.push(`${ex.name}: teto atingido! Avance na aba Skills.`);
               }
             } else {
               if (minRepsDone >= ex.maxT) {
-                ex.weight = (maxWeightUsed > 0 ? maxWeightUsed : 0) + 2.5;
+                const nextWeight = (maxWeightUsed > 0 ? maxWeightUsed : 0) + 2;
+                ex.weight = nextWeight;
                 ex.target = ex.minT;
-                ex.lastProgressed = `+2.5kg (${ex.target}r)`;
-                progressions.push(`${ex.name}: subiu para ${ex.weight}kg × ${ex.target} reps`);
+                ex.lastProgressed = `+2kg mochila (${ex.target} reps)`;
+                progressions.push(`${ex.name}: subiu para +${ex.weight}kg × ${ex.target} reps`);
               } else {
                 ex.weight = maxWeightUsed;
                 ex.target = Math.min(ex.maxT, minRepsDone + 1);
                 ex.lastProgressed = `+1 rep`;
-                progressions.push(`${ex.name}: próximo alvo ${ex.target} reps` + (ex.weight > 0 ? ` (${ex.weight}kg)` : ''));
+                progressions.push(`${ex.name}: próximo alvo ${ex.target} reps` + (ex.weight > 0 ? ` (+${ex.weight}kg)` : ''));
               }
             }
-            if (attrGains[ex.attr] !== undefined) attrGains[ex.attr] += 1;
+            attrGains[ex.attr] = (attrGains[ex.attr] || 0) + 1;
           } else {
             ex.lastProgressed = 'Manter e superar';
           }
@@ -2121,23 +2014,41 @@
       });
 
       if (totalDoneSets === 0) {
-        openSysModal('[AVISO]', 'Nenhuma série marcada', 'Marque ao menos uma série com ✓ antes de concluir o treino.');
+        openSysModal('[AVISO DO SISTEMA]', 'Nenhuma série marcada', 'Marque ao menos uma série com o botão ✓ antes de concluir o treino.');
         return;
       }
 
       const baseXp = dayPlan.isRest ? 55 : 95 + totalDoneSets * 6 + progressions.length * 15;
       const xpRes = addXp(baseXp);
-      Object.keys(attrGains).forEach(k => { if (attrGains[k] > 0) state.attrs[k] += attrGains[k]; });
+
+      Object.keys(attrGains).forEach(k => {
+        if (attrGains[k] > 0) state.attrs[k] = (state.attrs[k] || 0) + attrGains[k];
+      });
       state.attrs.VIT += 1;
 
       const today = todayKey();
-      state.lastWorkoutDate = today;
-      state.activePenalties = state.activePenalties.filter(p => p.id !== 'inactivity');
+      if (state.lastWorkoutDate !== today) {
+        if (state.lastWorkoutDate) {
+          const prev = new Date(state.lastWorkoutDate + 'T00:00:00');
+          const cur = new Date(today + 'T00:00:00');
+          const diff = Math.floor((cur - prev) / (1000 * 60 * 60 * 24));
+          state.streak = diff <= 2 ? state.streak + 1 : 1;
+        } else {
+          state.streak = 1;
+        }
+        state.lastWorkoutDate = today;
+      }
+
       state.totalWorkouts += 1;
       if (!state.completedDaysThisWeek) state.completedDaysThisWeek = {};
       state.completedDaysThisWeek[selectedDayIdx] = today;
 
-      state.history.unshift({ date: today, title: dayPlan.title, xp: baseXp, progs: progressions.length });
+      state.history.unshift({
+        date: today,
+        title: dayPlan.title,
+        xp: baseXp,
+        progs: progressions.length
+      });
       if (state.history.length > 30) state.history.pop();
 
       sessionInputs = {};
@@ -2145,62 +2056,162 @@
       saveState();
       renderAll();
 
-      let bodyHtml = `<div style="margin-bottom:8px;"><strong>+${baseXp} XP</strong> · <strong>${totalDoneSets} séries</strong> registradas.</div>`;
-      if (xpRes.leveledUp) bodyHtml += `<div style="color:var(--accent); font-weight:700; margin-bottom:6px;">[LEVEL UP] Nível ${state.level}!</div>`;
-      if (xpRes.rankUp) bodyHtml += `<div style="color:var(--warn); font-weight:700; margin-bottom:6px;">[PROMOÇÃO] Novo Rank: ${xpRes.rankUp}!</div>`;
+      let bodyHtml = `<div style="margin-bottom:10px;"><strong>+${baseXp} XP</strong> recebidos · <strong>${totalDoneSets} séries</strong> registradas.</div>`;
+      if (xpRes.leveledUp) bodyHtml += `<div style="color:var(--accent); font-weight:700; margin-bottom:8px;">[LEVEL UP] Nível ${state.level} alcançado!</div>`;
+      if (xpRes.rankUp) bodyHtml += `<div style="color:var(--warn); font-weight:700; margin-bottom:8px;">[PROMOÇÃO DE RANK] Novo Rank: ${xpRes.rankUp}!</div>`;
       if (progressions.length > 0) {
-        bodyHtml += `<div style="margin-top:8px; font-size:11px; color:var(--text-dim); font-family:var(--mono);">PROGRESSÃO OBRIGATÓRIA:</div><ul style="margin:5px 0 0 18px; font-size:13px;">` +
-          progressions.map(p => `<li>${p}</li>`).join('') + `</ul>`;
+        bodyHtml += `<div style="margin-top:8px; font-size:12px; color:var(--text-dim); font-family:var(--mono);">PROGRESSÃO OBRIGATÓRIA ATIVADA:</div><ul style="margin:6px 0 0 18px; font-size:13px;">`;
+        progressions.forEach(p => { bodyHtml += `<li>${p}</li>`; });
+        bodyHtml += `</ul>`;
+      } else {
+        bodyHtml += `<div style="font-size:13px; color:var(--text-dim);">Complete todas as séries na meta para ativar a próxima progressão obrigatória.</div>`;
       }
-      openSysModal('[TREINO CONCLUÍDO]', dayPlan.title, bodyHtml);
+
+      openSysModal('[MISSÃO CONCLUÍDA]', dayPlan.title, bodyHtml);
     }
 
-    /* ==================== SKILLS TAB ==================== */
+    function renderStatus() {
+      const rankInfo = getRankForLevel(state.level);
+      document.getElementById('statRank').textContent = `${rankInfo.rank} (Nv.${state.level})`;
+      document.getElementById('statWorkouts').textContent = state.totalWorkouts;
+      document.getElementById('statBody').textContent = `${(state.profile.height / 100).toFixed(2).replace('.', ',')}m · ${state.profile.weight}kg`;
+      document.getElementById('statusStreak').textContent = `${state.streak} DIAS DE STREAK`;
+
+      const cals = Math.round((state.profile.weight * 39) / 50) * 50;
+      const prot = Math.round(state.profile.weight * 2.05);
+      document.getElementById('calTarget').textContent = `${cals.toLocaleString('pt-BR')} kcal`;
+      document.getElementById('protTarget').textContent = `${prot}g · 3,8L`;
+
+      const delta = (state.profile.weight - state.profile.startWeight).toFixed(1);
+      const sign = Number(delta) > 0 ? '+' : '';
+      document.getElementById('weightDeltaText').textContent = `Evolução: ${sign}${delta} kg desde o início (Meta: 74–77 kg secos)`;
+
+      const attrLabels = {
+        FOR: 'Força Bruta',
+        TEN: 'Tendões & Planche',
+        AGI: 'Agilidade & Skill',
+        CON: 'Core & Controle',
+        FLEX: 'Flexibilidade',
+        VIT: 'Vitalidade'
+      };
+      const container = document.getElementById('attributesContainer');
+      container.innerHTML = '';
+      Object.keys(attrLabels).forEach(k => {
+        const val = state.attrs[k] || 0;
+        const pct = Math.min(100, Math.round((val / 100) * 100));
+        container.innerHTML += `
+          <div class="attr-row">
+            <div class="attr-top">
+              <div><span class="attr-code">${k}</span><span style="color:var(--text-dim);">${attrLabels[k]}</span></div>
+              <div class="attr-val">${val}</div>
+            </div>
+            <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>
+          </div>
+        `;
+      });
+
+      const qList = document.getElementById('dailyQuestList');
+      qList.innerHTML = '';
+      let doneCount = 0;
+      DAILY_QUESTS.forEach(q => {
+        const isDone = !!state.dailyQuests.done[q.id];
+        if (isDone) doneCount++;
+        const div = document.createElement('div');
+        div.className = 'quest-item' + (isDone ? ' done' : '');
+        div.onclick = () => toggleDailyQuest(q.id, q.xp);
+        div.innerHTML = `
+          <div class="quest-left">
+            <div class="q-box">✓</div>
+            <div class="q-text" style="font-size:14px;">${q.text}</div>
+          </div>
+          <span class="tag">+${q.xp} XP</span>
+        `;
+        qList.appendChild(div);
+      });
+      document.getElementById('questProgressTag').textContent = `${doneCount}/${DAILY_QUESTS.length}`;
+      drawPixelCharacter();
+    }
+
+    function toggleDailyQuest(qId, xp) {
+      if (state.dailyQuests.done[qId]) return;
+      state.dailyQuests.done[qId] = true;
+      const res = addXp(xp);
+      const doneCount = Object.keys(state.dailyQuests.done).length;
+      if (doneCount === DAILY_QUESTS.length) {
+        state.attrs.VIT += 1;
+        state.attrs.FLEX += 1;
+        addXp(25);
+        openSysModal('[QUEST DIÁRIA COMPLETA]', 'Disciplina das 06:00 Cumprida', 'Você concluiu todos os hábitos do dia e evitou a Zona de Penalidade.<br><br><strong>+25 XP Bônus</strong> · <strong>VIT +1</strong> · <strong>FLEX +1</strong>');
+      } else if (res.leveledUp) {
+        openSysModal('[LEVEL UP]', `Nível ${state.level} Alcançado`, 'Sua disciplina diária elevou seu nível.');
+      }
+      saveState();
+      renderAll();
+    }
+
+    function logBodyWeight() {
+      const inp = document.getElementById('weightLogInput');
+      const val = parseFloat(inp.value);
+      if (!val || val < 35 || val > 200) return;
+      state.profile.weight = val;
+      inp.value = '';
+      saveState();
+      renderAll();
+    }
+
     function renderSkills() {
       const tabs = document.getElementById('skillTabs');
-      tabs.innerHTML = Object.keys(SKILL_TREES).map(key => `
-        <button class="skill-tab ${key === selectedSkillKey ? 'active' : ''}" onclick="selectSkill('${key}')">${SKILL_TREES[key].name}</button>
-      `).join('');
+      tabs.innerHTML = '';
+      Object.keys(SKILL_TREES).forEach(key => {
+        const btn = document.createElement('button');
+        btn.className = 'skill-tab' + (key === selectedSkillKey ? ' active' : '');
+        btn.textContent = SKILL_TREES[key].name;
+        btn.onclick = () => {
+          selectedSkillKey = key;
+          renderSkills();
+        };
+        tabs.appendChild(btn);
+      });
 
       const tree = SKILL_TREES[selectedSkillKey];
       const currentTier = state.skills[selectedSkillKey] || 0;
       const list = document.getElementById('skillTreeList');
-      list.innerHTML = tree.tiers.map((t, idx) => {
+      list.innerHTML = '';
+
+      tree.tiers.forEach((t, idx) => {
         const mastered = idx < currentTier;
         const isCurrent = idx === currentTier;
-        const cls = mastered ? 'mastered' : (isCurrent ? 'current' : 'locked');
-        const action = mastered
-          ? `<span class="tag ok">DOMINADA</span>`
-          : (isCurrent ? `<button class="btn sm" onclick="masterSkillTier('${selectedSkillKey}', ${idx})">Dominar</button>` : `<span class="tag">BLOQUEADA</span>`);
-        return `
-          <div class="tier-item ${cls}">
-            <div>
-              <div class="tier-name">${idx + 1}. ${t.name}</div>
-              <div class="tier-req">${t.req} · +${t.xp} XP</div>
-            </div>
-            ${action}
-          </div>
-        `;
-      }).join('');
-    }
+        const el = document.createElement('div');
+        el.className = 'tier-item ' + (mastered ? 'mastered' : (isCurrent ? 'current' : 'locked'));
 
-    function selectSkill(key) {
-      selectedSkillKey = key;
-      renderSkills();
+        let actionHtml = '';
+        if (mastered) actionHtml = `<span class="tag ok">DOMINADA</span>`;
+        else if (isCurrent) actionHtml = `<button class="btn sm" onclick="masterSkillTier('${selectedSkillKey}', ${idx})">Dominar</button>`;
+        else actionHtml = `<span class="tag">BLOQUEADA</span>`;
+
+        el.innerHTML = `
+          <div>
+            <div class="tier-name">${idx + 1}. ${t.name}</div>
+            <div class="tier-req">${t.req} · +${t.xp} XP</div>
+          </div>
+          ${actionHtml}
+        `;
+        list.appendChild(el);
+      });
     }
 
     function masterSkillTier(skillKey, idx) {
       const tree = SKILL_TREES[skillKey];
       const tier = tree.tiers[idx];
       state.skills[skillKey] = idx + 1;
-      state.attrs[tree.attr] += 3;
+      state.attrs[tree.attr] = (state.attrs[tree.attr] || 0) + 3;
       const res = addXp(tier.xp);
 
       if (skillKey === 'planche' && tree.tiers[idx + 1]) {
         const nextName = tree.tiers[idx + 1].name;
         const segEx = state.program[0].exercises.find(e => e.id === 'seg_planche');
         const sabEx = state.program[5].exercises.find(e => e.id === 'sab_planche');
-        if (segEx) { segEx.name = `${nextName} (Braços Retos)`; segEx.target = 10; segEx.lastProgressed = 'NOVA SKILL'; }
+        if (segEx) { segEx.name = `${nextName} (Em Casa)`; segEx.target = 10; segEx.lastProgressed = 'NOVA SKILL'; }
         if (sabEx) { sabEx.name = `${nextName} (Isometria)`; sabEx.target = 10; sabEx.lastProgressed = 'NOVA SKILL'; }
       }
 
@@ -2210,79 +2221,65 @@
         '[HABILIDADE DOMINADA]',
         tier.name,
         `Você dominou o estágio ${idx + 1} de ${tree.name}!<br><br><strong>+${tier.xp} XP</strong> · <strong>${tree.attr} +3</strong>` +
-        (res.leveledUp ? `<br><br><strong style="color:var(--accent);">LEVEL UP → Nível ${state.level}!</strong>` : '')
+        (res.leveledUp ? `<br><br><strong style="color:var(--accent);">LEVEL UP → Nível ${state.level}!</strong>` : '') +
+        (tree.tiers[idx + 1] ? `<br><br>Próximo estágio desbloqueado: <strong>${tree.tiers[idx + 1].name}</strong>` : '<br><br><strong>ÁRVORE COMPLETADA!</strong>')
       );
     }
 
-    /* ==================== GOALS TAB ==================== */
+    /* GOALS */
     function renderGoals() {
       const list = document.getElementById('goalsList');
-      const doneCount = state.goals.filter(g => g.done).length;
-      document.getElementById('goalsProgressTag').textContent = `${doneCount} / ${state.goals.length}`;
+      list.innerHTML = '';
+      let doneCount = 0;
 
-      list.innerHTML = state.goals.map(g => `
-        <div class="goal-item ${g.done ? 'done' : ''}">
-          <div>
-            <div style="display:flex; align-items:center; gap:6px; margin-bottom:3px;">
-              <span class="tag ${g.done ? 'ok' : 'prog'}">${g.cat}</span>
-              <span class="tag">+${g.xp} XP</span>
-            </div>
-            <div style="font-size:14px; font-weight:600; ${g.done ? 'text-decoration:line-through; color:var(--text-muted);' : ''}">${g.title}</div>
+      GOALS_DEF.forEach(g => {
+        const achieved = g.check(state);
+        const claimed = !!state.claimedGoals[g.id];
+        if (claimed) doneCount++;
+        const [cur, tot] = g.prog(state);
+        const pct = Math.min(100, Math.round((cur / tot) * 100));
+
+        let badgeHtml = '';
+        if (claimed) {
+          badgeHtml = `<span class="tag ok">RESGATADO</span>`;
+        } else if (achieved) {
+          badgeHtml = `<button class="btn sm primary" onclick="claimGoal('${g.id}', ${g.xp}, '${g.title}')">Resgatar +${g.xp} XP</button>`;
+        } else {
+          badgeHtml = `<span class="tag">${cur}/${tot}</span>`;
+        }
+
+        const card = document.createElement('div');
+        card.className = 'goal-card' + (claimed ? ' done' : '');
+        card.innerHTML = `
+          <div class="goal-top">
+            <div class="goal-title">${g.title}</div>
+            ${badgeHtml}
           </div>
-          ${g.done
-            ? `<span class="tag ok">ALCANÇADA</span>`
-            : `<button class="btn sm" onclick="completeGoal('${g.id}')">Concluir</button>`
-          }
-        </div>
-      `).join('');
+          <div class="goal-desc">${g.desc}</div>
+          <div class="bar-bg"><div class="bar-fill" style="width:${pct}%; background:${claimed ? 'var(--success)' : 'var(--accent)'};"></div></div>
+        `;
+        list.appendChild(card);
+      });
+
+      document.getElementById('goalsCountTag').textContent = `${doneCount} / ${GOALS_DEF.length}`;
     }
 
-    function completeGoal(goalId) {
-      const g = state.goals.find(x => x.id === goalId);
-      if (!g || g.done) return;
-      g.done = true;
-      state.attrs[g.attr || 'DIS'] += 2;
-      const res = addXp(g.xp);
+    function claimGoal(id, xp, title) {
+      if (state.claimedGoals[id]) return;
+      state.claimedGoals[id] = true;
+      const res = addXp(xp);
       saveState();
       renderAll();
       openSysModal(
         '[MARCO ALCANÇADO]',
-        g.title,
-        `Grande conquista registrada no Sistema!<br><br><strong>+${g.xp} XP</strong> · <strong>${g.attr || 'DIS'} +2</strong>` +
-        (res.leveledUp ? `<br><br><strong style="color:var(--accent);">LEVEL UP → Nível ${state.level}!</strong>` : '')
+        title,
+        `Recompensa resgatada: <strong>+${xp} XP</strong>` +
+        (res.leveledUp ? `<br><br><strong style="color:var(--accent);">LEVEL UP → Nível ${state.level}!</strong>` : '') +
+        (res.rankUp ? `<br><strong style="color:var(--warn);">PROMOÇÃO → Rank ${res.rankUp}!</strong>` : '')
       );
     }
 
-    function addCustomGoal() {
-      const inp = document.getElementById('newGoalInput');
-      const title = inp.value.trim();
-      if (!title) return;
-      state.goals.unshift({
-        id: 'g_' + Date.now(),
-        cat: 'PESSOAL',
-        title,
-        xp: 120,
-        attr: 'DIS',
-        done: false
-      });
-      inp.value = '';
-      saveState();
-      renderGoals();
-    }
-
-    /* ==================== SYSTEM TAB ==================== */
     function renderSystemTab() {
-      document.getElementById('modeBtnFerias').className = 'mode-opt' + (state.routineMode === 'ferias' ? ' active' : '');
-      document.getElementById('modeBtnAulas').className = 'mode-opt' + (state.routineMode === 'aulas' ? ' active' : '');
-
-      const c = state.habitsConfig;
-      document.getElementById('cfgWake').value = c.wake;
-      document.getElementById('cfgStudy').value = c.study;
-      document.getElementById('cfgPages').value = c.pages;
-      document.getElementById('cfgMed').value = c.med;
-      document.getElementById('cfgSocial').value = c.social;
-      document.getElementById('cfgWater').value = c.water;
-
       const table = document.getElementById('rankTable');
       const currentRank = getRankForLevel(state.level).rank;
       let html = `<tr><th>RANK</th><th>NÍVEL</th><th>TÍTULO</th></tr>`;
@@ -2308,63 +2305,32 @@
       }
     }
 
-    function setRoutineMode(mode) {
-      state.routineMode = mode;
-      if (mode === 'ferias') {
-        state.habitsConfig.wake = '05:00';
-        state.habitsConfig.study = 3;
-      } else {
-        state.habitsConfig.wake = '05:30';
-        state.habitsConfig.study = 2;
-      }
-      saveState();
-      renderAll();
-    }
-
-    function saveHabitConfig() {
-      state.habitsConfig = {
-        wake: document.getElementById('cfgWake').value.trim() || '05:00',
-        study: parseFloat(document.getElementById('cfgStudy').value) || 2,
-        pages: parseInt(document.getElementById('cfgPages').value) || 15,
-        med: parseInt(document.getElementById('cfgMed').value) || 10,
-        social: parseInt(document.getElementById('cfgSocial').value) || 45,
-        water: parseFloat(document.getElementById('cfgWater').value) || 3.8
-      };
-      saveState();
-      renderAll();
-      openSysModal('[CONFIGURAÇÃO SALVA]', 'Rotina Atualizada', 'Suas metas diárias e horários foram atualizados na aba Hoje.');
-    }
-
-    /* ==================== NAVIGATION & TIMER ==================== */
     function switchTab(tabName) {
       document.querySelectorAll('.tab-view').forEach(el => el.classList.remove('active'));
       document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
       document.getElementById(`tab-${tabName}`).classList.add('active');
       document.querySelector(`.nav-btn[data-tab="${tabName}"]`).classList.add('active');
-      window.scrollTo({ top: 0, behavior: 'instant' });
+      if (tabName === 'status') drawPixelCharacter();
     }
 
-    function startTimer(seconds, label) {
+    /* Timer */
+    function startTimer(seconds) {
       stopTimer();
       timerRemaining = seconds;
-      document.getElementById('timerLabel').textContent = label || 'DESCANSO';
       updateTimerDisplay();
       document.getElementById('timerPill').classList.add('show');
       timerInterval = setInterval(() => {
         timerRemaining--;
         if (timerRemaining <= 0) {
           stopTimer();
-          if (navigator.vibrate) navigator.vibrate([140, 70, 140]);
+          if (navigator.vibrate) navigator.vibrate([120, 60, 120]);
         } else {
           updateTimerDisplay();
         }
       }, 1000);
     }
 
-    function addTimerSeconds(sec) {
-      timerRemaining += sec;
-      updateTimerDisplay();
-    }
+    function addTimerSeconds(sec) { timerRemaining += sec; updateTimerDisplay(); }
 
     function stopTimer() {
       if (timerInterval) clearInterval(timerInterval);
@@ -2378,7 +2344,7 @@
       document.getElementById('timerDisplay').textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
     }
 
-    /* ==================== MODALS & BACKUP ==================== */
+    /* Diagnosis Modal */
     function openDiagnosisModal(allowCancel) {
       document.getElementById('cancelDiagBtn').style.display = allowCancel ? 'inline-flex' : 'none';
       if (state && state.diagnosis) {
@@ -2391,16 +2357,13 @@
         document.getElementById('dDips').value = state.diagnosis.dips;
         document.getElementById('dPlancheLean').value = state.diagnosis.plancheLean;
         document.getElementById('dHollow').value = state.diagnosis.hollow;
-        document.getElementById('dSquatKg').value = state.diagnosis.squatKg;
-        document.getElementById('dPressKg').value = state.diagnosis.pressKg;
-        document.getElementById('dLatKg').value = state.diagnosis.latKg;
+        document.getElementById('dSquatReps').value = state.diagnosis.squatReps || 12;
+        document.getElementById('dFlex').value = state.diagnosis.flex || 0;
       }
       document.getElementById('diagnosisModal').classList.add('open');
     }
 
-    function closeDiagnosisModal() {
-      document.getElementById('diagnosisModal').classList.remove('open');
-    }
+    function closeDiagnosisModal() { document.getElementById('diagnosisModal').classList.remove('open'); }
 
     function submitDiagnosis() {
       const diag = {
@@ -2413,9 +2376,8 @@
         dips: Number(document.getElementById('dDips').value) || 0,
         plancheLean: Number(document.getElementById('dPlancheLean').value) || 0,
         hollow: Number(document.getElementById('dHollow').value) || 0,
-        squatKg: Number(document.getElementById('dSquatKg').value) || 0,
-        pressKg: Number(document.getElementById('dPressKg').value) || 0,
-        latKg: Number(document.getElementById('dLatKg').value) || 0
+        squatReps: Number(document.getElementById('dSquatReps').value) || 10,
+        flex: Number(document.getElementById('dFlex').value) || 0
       };
 
       if (!state) {
@@ -2426,7 +2388,7 @@
         state.profile.weight = diag.weight;
         state.profile.mode = diag.mode;
         state.diagnosis = diag;
-        state.program = buildProgramFromDiagnosis(diag);
+        state.program = buildHomeProgram(diag);
       }
       sessionInputs = {};
       saveState();
@@ -2437,7 +2399,7 @@
       openSysModal(
         '[DESPERTAR CONCLUÍDO]',
         `Bem-vindo, ${state.profile.name}`,
-        `O Sistema calibrou seu plano para <strong>${state.profile.height}cm · ${state.profile.weight}kg</strong>.<br><br>Rank Inicial: <strong style="color:var(--accent);">${r.rank} (${r.title})</strong><br>Nível: <strong>${state.level}</strong><br><br>Complete suas Quests Diárias e encerre o dia para evoluir sem cair na Zona de Penalidade.`
+        `Treino 100% em casa calibrado para <strong>${state.profile.height}cm · ${state.profile.weight}kg</strong>.<br><br>Rank Inicial: <strong style="color:var(--accent);">${r.rank} (${r.title})</strong><br>Rotina: Acordar às <strong>06:00</strong> · Hidratação <strong>3,8L</strong>.<br><br>Atenção: não concluir a Quest Diária ativa a <strong>Zona de Penalidade</strong> no dia seguinte.`
       );
     }
 
@@ -2448,16 +2410,15 @@
       document.getElementById('sysModal').classList.add('open');
     }
 
-    function closeSysModal() {
-      document.getElementById('sysModal').classList.remove('open');
-    }
+    function closeSysModal() { document.getElementById('sysModal').classList.remove('open'); }
 
+    /* Backup & Reset */
     function exportData() {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `sistema-cacador-v2-${todayKey()}.json`;
+      a.download = `sistema-cacador-casa-${todayKey()}.json`;
       a.click();
       URL.revokeObjectURL(url);
     }
@@ -2492,15 +2453,22 @@
     function renderAll() {
       if (!state) return;
       renderTopBar();
-      renderPenalties();
-      renderHoje();
+      renderPenaltyBanner();
       renderDayStrip();
       renderWorkout();
+      renderStatus();
       renderSkills();
       renderGoals();
       renderSystemTab();
     }
 
+    // Subtle pixel breathing animation
+    setInterval(() => {
+      pixelFrame++;
+      if (state) drawPixelCharacter();
+    }, 650);
+
+    // Boot
     if (loadState()) {
       renderAll();
     } else {
